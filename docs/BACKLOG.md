@@ -111,6 +111,10 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
 - `gallery/gallery (4).jpg` and `(5).jpg` are no longer on the page (B8). Nick may delete them from
   the repo and the server; a session should not.
 - Since B22 the copy uses curly apostrophes (`’`, U+2019); new text should too, not `'` or `&#39;`.
+- Instagram check, 2026-12-07: the archive is level with @takes.a.village.la up to the Dec 5 post.
+  Added Act Three, Scene 4 (Chanukah in Northridge, Dec 6) with no photo; the only images posted
+  were Chabad of Northridge's flier. If photos from the evening are posted, add one to the scene.
+  Instagram froze in Claude in Chrome; the built-in browser read the profile signed out.
 - Since B16, `docs/measure-contrast.js` measures a short row list on `missing.html` (it detects `.lost`) and the full list on the home page.
 
 ## Decided with Nick, 2026-11-25
