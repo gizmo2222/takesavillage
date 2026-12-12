@@ -53,6 +53,48 @@ Ordered by value (3 high), then size (S under an hour, M a session, L several se
 | B20 | Final `/polish` pass over the home page and `missing.html` as they stand | Critique 2, step 6 | M | 1 | done 2026-11-25 (done directly, as B4 was, not with workers). `.archive` is `overflow: clip` (hidden as fallback) so the act marks finally stick, at 4.5rem to clear the menu; Nunito 700, never loaded, set to 600 everywhere; focus ring is `--orange-ink`, cream on the teal intro, orange2 in the footer and large views; the logo pop-in eases out instead of bouncing; the gallery cue hides from 1400px (the strip fits there) instead of 1900px; `missing.html` gets the apple-touch-icon. `site.js` now moves keyboard focus into a large view (Close, or the same Previous/Next when stepping) and back to its photo or poster on close or Escape. `site.css?v=7`, `site.js?v=2`; no new files. Checked at 1280x900 and 390x844 on both pages: no overflow, no console errors, contrast script no fails or missing rows. Deploy run 45572719395 succeeded. Left as is: the skip link is 40px tall and the not-found home button 43px. |
 | B21 | `/polish` pass over `offerings.html` once it is built | Split of B20 | S | 1 | blocked: needs B5c and B5d |
 | B22 | Typographic apostrophes and quotes in the copy ("isn't", "Actor's", "We're" use straight `'`), in the HTML and in any checks that match text | B20 polish pass | S | 1 | done 2026-11-25. Fourteen straight apostrophes and `&#39;` entities in visible text and alt text (12 in `index.html`, 2 in `missing.html`) are now `’` (U+2019); the copy has no quotation marks, so none needed curling. Attribute delimiters, CSS, JS, URLs, meta tags and comments untouched; no check matched this text, so `docs/measure-contrast.js` is unchanged. UTF-8 without BOM, no `?v=` bump (no CSS or JS change). Checked at 1280 and 390 on both pages: no overflow, no fails or missing rows. Deploy run 45573375399 succeeded; live pages serve `’`. |
+| B23 | The Archive as an interactive toy theater, newest scene first: every event playable, videos, about half whimsy | Nick, 2026-12-11 | L | 3 | open. Design below ("Interactive archive"). Media ready: the three Inclusion Week clips and posters are in `archive/` |
+
+## Interactive archive (B23)
+
+Nick, 2026-12-11: newest events should come first, scrolling back through history; then "make
+me something super interactive and storytelling that shows all the events and activities, over
+the top, interactive and fun, and about 50% whimsy". That is also his yes to JavaScript for it
+(design principle 5).
+
+### Design
+
+- **The Village Toy Theater.** The Archive opens on a paper toy theater: a cardboard proscenium
+  (painted "Takes a Village · Season One" on the arch), red paper curtains, footlights, all in the
+  paper-and-tape world (`.impeccable.md`). Each scene gets a backdrop drawn in CSS/SVG, no stock
+  art: schoolyard in full sun (Inclusion Week), mall with a giant menorah (Chanukah), backyard
+  under string lights and a full moon, Casa 0101's red curtain and golden mask, Golden Hour
+  Studio's candles, CSUN's stage, camp, LACMA plaza, the Constellations star field, the Prologue's
+  bare stage. The scene's taped photo slides on like a cut-out on a stick, the title goes up on a
+  marquee, and the stage direction types itself out in the script voice.
+- **Newest first.** It opens on the latest scene. A ticket-stub reel under the stage (the stubs
+  the playbill already has) runs newest at the left; "Rewind" and "Forward" lever buttons, arrow
+  keys and swipes move through it, with a curtain sweep between scenes and "Scene 5 of 10".
+- **Toys (the whimsy half).** Drums on the stage lip that play when tapped, clicked or keyed
+  (Web Audio, synthesized, no sound files, nothing plays until the first tap); the moon rises
+  and can be clicked; the menorah lights candle by candle; the curtain call ends in a ticket
+  shower; small surprises are welcome (a stagehand peeking from the wings) as long as the facts
+  stay readable.
+- **Videos.** Scenes with clips show a film strip of posters; a clip opens in a paper-framed
+  view with controls and sound, `preload="none"`, paused on close. Inclusion Week has
+  `archive/inclusion-conductor`, `inclusion-circle` and `inclusion-all-abilities` (`.mp4` and
+  `.jpg` poster, 540x720, put lines already in the deploy workflow). Chanukah's Dec 10 post has
+  four more clips: a signed-out post page carries their MP4 URLs in its `video_versions` JSON;
+  add them with `tools\Add-ArchiveVideo.ps1`.
+- **Placement.** The Archive moves up to follow the intro, so the newest event is one scroll from
+  the top; Constellations and its photo strip follow it. Nick may veto this; it is one move.
+- **One source of truth.** The playbill markup (`li.scene` in `index.html`) stays the content.
+  `theater.js` (deferred) reads it and builds the theater, so adding a scene is still plain HTML.
+  The playbill itself is reordered newest-first and is what shows without JavaScript.
+- **Readable for everyone.** Real buttons, an `aria-live` line naming the scene, focus kept in
+  the theater, 390px wide works (stage scales, reel scrolls), WCAG AA text, and under
+  `prefers-reduced-motion: reduce` no sweeps, typing or showers, only instant swaps.
+- **Files.** `theater.js` plus rules in `site.css` (bump both `?v=`), put lines for anything new.
 
 ## Offerings page
 
