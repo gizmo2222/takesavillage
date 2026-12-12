@@ -26,8 +26,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,500..700&family=Nunito:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=7">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=8">
+  <script src="site.js?v=3" defer></script>
+  <script src="theater.js?v=1" defer></script>
 </head>
 <body>
 
@@ -45,8 +46,8 @@
 <nav class="site-nav" aria-label="On this page">
   <ul>
     <li><a href="#upcoming">What’s next</a></li>
-    <li><a href="#constellations">Constellations</a></li>
     <li><a href="#archive">The Archive</a></li>
+    <li><a href="#constellations">Constellations</a></li>
   </ul>
 </nav>
 
@@ -77,10 +78,275 @@
   <p class="next-note" id="upcoming">What’s next: a new production is in the works. Follow <a href="https://www.instagram.com/takes.a.village.la/" target="_blank" rel="noopener">@takes.a.village.la on Instagram</a> for the announcement.</p>
 </section>
 
-<!-- wave: teal → warm paper -->
+<!-- wave: teal → archive cream -->
+<svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" fill="#fff6e8"/>
+  <path d="M0,0 L0,60 C360,0 1080,60 1440,20 L1440,0 Z" fill="#176F67"/>
+</svg>
+
+<section class="archive" id="archive" aria-labelledby="archive-title">
+  <div class="archive-inner">
+
+    <p class="archive-eyebrow">The Archive &nbsp;·&nbsp; Season One</p>
+    <h2 class="archive-title" id="archive-title">A Year in <em>Three Acts</em></h2>
+    <p class="archive-sub">Everything we’ve made together since the village began, written down the way theater people keep their memories: as a script. The newest scene plays first; rewind to see how it all began.</p>
+    <p class="archive-masthead"><span>Vol. 1</span><span>Winter – Fall 2026</span><span>Ten Scenes</span><span>Admit All</span></p>
+
+    <!-- The playbill, newest scene first. theater.js reads every li.scene (its data-backdrop picks
+         the toy theater's painted backdrop) and builds the Village Toy Theater above it; without
+         JavaScript this list is what shows. -->
+    <div class="playbill" id="playbill">
+
+    <!-- act three -->
+    <div class="act">
+      <div class="act-mark">
+        <span class="act-num" aria-hidden="true">III</span>
+        <p class="act-label">Act Three &nbsp;·&nbsp; Fall</p>
+        <h3 class="act-name">The Turning Season</h3>
+      </div>
+      <ol class="scenes">
+        <li class="scene" data-backdrop="schoolyard">
+          <div class="stub teal"><div class="stub-in"><span class="stub-top">Inclusion</span><span class="stub-mid sm">Week</span><span class="stub-foot">Dec 2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap tape-o">
+              <img src="archive/inclusion-week.jpg" alt="On a sunny schoolyard, a girl throws her arms up beside our drum leader while classmates wait at a row of red drums." width="360" height="480" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Scene 5 &nbsp;·&nbsp; Drumming</p>
+            <h4 class="scene-title">Inclusion Week at O’Melveny</h4>
+            <p class="scene-place">With Inclusion Matters &nbsp;·&nbsp; O’Melveny Elementary, San Fernando</p>
+            <p class="scene-dir">[A schoolyard in full sun. Drums in a row. Everyone gets a turn.]</p>
+            <p class="scene-text">Inclusion Week celebrates people of all abilities. We joined Inclusion Matters to bring the students together to learn, play and build friendships, because our communities are stronger when we are all together.</p>
+            <div class="film-strip">
+              <p class="film-cue">[Three short films from the day, with sound. Tap one to play it.]</p>
+              <ul class="film-reel">
+                <li><a class="film-open" href="#film-1"><span class="film-frame"><img src="archive/inclusion-conductor.jpg" alt="" width="540" height="720" loading="lazy" decoding="async"></span><span class="film-name">The young conductor</span></a></li>
+                <li><a class="film-open" href="#film-2"><span class="film-frame"><img src="archive/inclusion-circle.jpg" alt="" width="540" height="720" loading="lazy" decoding="async"></span><span class="film-name">The whole yard drums</span></a></li>
+                <li><a class="film-open" href="#film-3"><span class="film-frame"><img src="archive/inclusion-all-abilities.jpg" alt="" width="540" height="720" loading="lazy" decoding="async"></span><span class="film-name">Everyone gets a turn</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="menorah">
+          <div class="stub"><div class="stub-in"><span class="stub-top">Dec</span><span class="stub-mid">6</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap wide tilt-l">
+              <img src="archive/chanukah.jpg" alt="A ring of red drums inside Northridge Fashion Center, families seated and playing while shoppers gather to watch." width="360" height="202" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Scene 4 &nbsp;·&nbsp; Drumming</p>
+            <h4 class="scene-title">Chanukah in Northridge</h4>
+            <p class="scene-place">With Chabad of Northridge &nbsp;·&nbsp; Northridge Fashion Center</p>
+            <p class="scene-dir">[A shopping mall at dusk. The grand menorah is lit. Enter the drums.]</p>
+            <p class="scene-text">We brought our drums to Chabad of Northridge’s family Chanukah celebration and felt the power, energy and joy of drumming together. A beautiful new collaboration, lots of smiles and, of course, latkes.</p>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="casa">
+          <div class="stub teal"><div class="stub-in"><span class="stub-top">Nov</span><span class="stub-mid">22</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster tilt-l tape-o">
+              <a class="poster-open" href="#poster-unmasked"><img src="archive/unmasked.jpg" alt="Poster for Unmasked: The Actor’s Journey, a hand lifting a golden mask beside a red curtain." width="360" height="360" loading="lazy" decoding="async"></a>
+            </figure>
+            <p class="scene-kind">Scene 3 &nbsp;·&nbsp; Acting Workshop</p>
+            <h4 class="scene-title">Unmasked: The Actor’s Journey</h4>
+            <p class="scene-place">Casa 0101 &nbsp;·&nbsp; Boyle Heights</p>
+            <p class="scene-dir">[Strip away the performance. Find the truth.]</p>
+            <p class="scene-text">A workshop to open a company’s very first rehearsal. Working with kids is fun. Working with big kids gets deep.</p>
+            <ul class="bill">
+              <li><span>Instructor</span><i aria-hidden="true"></i><span>Ray Auxais</span></li>
+            </ul>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="moonyard">
+          <div class="stub"><div class="stub-in"><span class="stub-top">Oct</span><span class="stub-mid">26</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap">
+              <img src="archive/full-moon.jpg" alt="Two people, one in a witch’s hat, under strings of colored lights in the backyard at The Village at night." width="360" height="480" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Gathering</p>
+            <h4 class="scene-title">Full Moon at The Village</h4>
+            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-dir">[Enter fifty witches. The Village glows.]</p>
+            <p class="scene-text">We celebrated the full moon with about fifty witches, and the backyard lit up with an abundance of energy. Thank you to every Villager who blessed us with their presence.</p>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="candles">
+          <div class="stub teal"><div class="stub-in"><span class="stub-top">Monthly</span><span class="stub-mid sm">Fall</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap tilt-l tape-o">
+              <img src="archive/note-to-self.jpg" alt="A table at Golden Hour Studio crowded with candles, jewelry, little pumpkins and handmade gifts." width="360" height="480" loading="lazy" decoding="async">
+              <figcaption>Photo: Golden Hour Studio</figcaption>
+            </figure>
+            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Art &amp; Journaling Club</p>
+            <h4 class="scene-title">Note to Self</h4>
+            <p class="scene-place">With Golden Hour Studio &nbsp;·&nbsp; El Sereno</p>
+            <p class="scene-dir">[The season turns. Pens out.]</p>
+            <p class="scene-text">An evening of guided prompts, reflection, and art made in community, returning each month with a new theme.</p>
+            <ul class="bill">
+              <li><span>Fall Equinox</span><i aria-hidden="true"></i><span>Sept 22</span></li>
+              <li><span>Magic &amp; Spells</span><i aria-hidden="true"></i><span>Oct 21</span></li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- act two -->
+    <div class="act">
+      <div class="act-mark">
+        <span class="act-num" aria-hidden="true">II</span>
+        <p class="act-label">Act Two &nbsp;·&nbsp; Summer</p>
+        <h3 class="act-name">The Village Travels</h3>
+      </div>
+      <ol class="scenes">
+        <li class="scene" data-backdrop="csun">
+          <div class="stub"><div class="stub-in"><span class="stub-top">Summer</span><span class="stub-mid sm">Aug</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap wide tape-o">
+              <img src="archive/csun.jpg" alt="Three people seated on a stage, each with a hand drum, the one in the middle talking with her hands." width="360" height="266" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Teacher Workshop</p>
+            <h4 class="scene-title">Arts in Education at CSUN</h4>
+            <p class="scene-place">California State University, Northridge</p>
+            <p class="scene-dir">[A room full of teachers. Each one is handed a drum.]</p>
+            <p class="scene-text">A professional development day on the power of the arts in the classroom. Our session used drumming to teach leadership, teamwork, self-expression, and the confidence to take positive risks.</p>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="camp">
+          <div class="stub teal"><div class="stub-in"><span class="stub-top">Summer</span><span class="stub-mid sm">July</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap tilt-l">
+              <img src="archive/special-camp.jpg" alt="A drum circle mid-song: campers in red Special Camp shirts sit at their drums while two dancers cross the floor." width="360" height="360" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Drumming</p>
+            <h4 class="scene-title">Special Camp Joins the Village</h4>
+            <p class="scene-place">With Special Camp</p>
+            <p class="scene-dir">[Enter the campers, each with a rhythm of their own.]</p>
+            <p class="scene-text">We had the privilege of making music with students with special needs, a room full of creativity and joyful expression. Some days you feel like you are living your purpose. This was one of them.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="intermission">
+      <div>
+        <p class="intermission-word">Intermission</p>
+        <p class="intermission-note">House lights up</p>
+      </div>
+    </div>
+
+    <!-- act one -->
+    <div class="act">
+      <div class="act-mark">
+        <span class="act-num" aria-hidden="true">I</span>
+        <p class="act-label">Act One &nbsp;·&nbsp; Spring</p>
+        <h3 class="act-name">The Village Begins</h3>
+      </div>
+      <ol class="scenes">
+        <li class="scene" data-backdrop="stars">
+          <div class="stub"><div class="stub-in"><span class="stub-top">May</span><span class="stub-mid sm">8–23</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; First Production</p>
+            <h4 class="scene-title">Constellations</h4>
+            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-dir">[The backyard becomes a theater.]</p>
+            <ul class="bill">
+              <li><span>Directed by</span><i aria-hidden="true"></i><span>Jose Chavarry</span></li>
+              <li><span>Produced by</span><i aria-hidden="true"></i><span>Molly Jackson</span></li>
+            </ul>
+            <a class="scene-link" href="#constellations">See the production &darr;</a>
+          </div>
+        </li>
+        <li class="scene" data-backdrop="founding">
+          <div class="stub teal"><div class="stub-in"><span class="stub-top">Apr</span><span class="stub-mid">21</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Founding</p>
+            <h4 class="scene-title">Hello, Friends!</h4>
+            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-dir">[A backyard in Van Nuys. Lights up.]</p>
+            <p class="scene-text">Takes a Village launches as a nonprofit with one promise to start: stage a play we had always wanted to do together, right where the village itself began.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- prologue -->
+    <div class="act">
+      <div class="act-mark">
+        <span class="act-num amp" aria-hidden="true">&amp;</span>
+        <p class="act-label">Before the Curtain</p>
+        <h3 class="act-name">Prologue</h3>
+      </div>
+      <ol class="scenes">
+        <li class="scene" data-backdrop="lacma">
+          <div class="stub"><div class="stub-in"><span class="stub-top">Jan</span><span class="stub-mid">19</span><span class="stub-foot">2026</span></div></div>
+          <div class="scene-body">
+            <figure class="scene-poster snap tilt-l tape-o">
+              <img src="archive/lacma.jpg" alt="Four of us, two grown-ups and two kids, in matching Arts &amp; Healing Initiative shirts beside our drums on the LACMA plaza." width="360" height="428" loading="lazy" decoding="async">
+            </figure>
+            <p class="scene-kind">Drum Circle</p>
+            <h4 class="scene-title">Family Day at LACMA</h4>
+            <p class="scene-place">Los Angeles County Museum of Art</p>
+            <p class="scene-dir">[Enter four hundred strangers. The Los Angeles skyline plays the backdrop.]</p>
+            <p class="scene-text">Invited to represent multigenerational artistry, our family, kids included, led a community drum circle for some four hundred people of all ages.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    </div><!-- /playbill -->
+
+    <div class="curtain-call">
+      <p class="scene-dir">[Exeunt, pursued by a drum circle.]</p>
+      <p class="cc-title">End of Season One</p>
+      <p class="cc-text">Season Two is still being written. Catch the next scene as it happens.</p>
+      <a class="ig-link on-light" href="https://www.instagram.com/takes.a.village.la/" target="_blank" rel="noopener" aria-label="Takes a Village on Instagram">
+        <svg aria-hidden="true" focusable="false"><use href="#ig-icon"/></svg>
+        @takes.a.village.la
+      </a>
+      <p class="cc-top"><a class="scene-link" href="#top">Back to the top &uarr;</a></p>
+    </div>
+
+  </div>
+  <!-- large view of the Unmasked poster; shown by the :target rule on .lightbox, like the gallery -->
+  <span class="lightbox-rest" id="poster-closed"></span>
+  <div class="lightbox" id="poster-unmasked" style="--ar:1; --cap:360px">
+    <a class="lightbox-backdrop" href="#poster-closed" aria-label="Close the poster"></a>
+    <figure><img src="archive/unmasked.jpg" alt="Poster for Unmasked: The Actor’s Journey, a hand lifting a golden mask beside a red curtain." width="360" height="360" loading="lazy" decoding="async"></figure>
+    <p class="lightbox-bar"><span class="lightbox-count">Unmasked: The Actor’s Journey</span><a href="#poster-closed">Close</a></p>
+  </div>
+
+  <!-- Inclusion Week films, one paper-framed view per clip; shown by :target like the photos.
+       preload="none": nothing downloads until Play. site.js pauses a clip when its view closes. -->
+  <span class="lightbox-rest" id="films-closed"></span>
+  <div class="lightbox film" id="film-1">
+    <a class="lightbox-backdrop" href="#films-closed" aria-label="Close the film"></a>
+    <figure>
+      <video controls playsinline preload="none" poster="archive/inclusion-conductor.jpg" width="540" height="720"><source src="archive/inclusion-conductor.mp4" type="video/mp4"></video>
+      <figcaption class="film-cap">The young conductor: a student stands before the row of red drums and leads her classmates.</figcaption>
+    </figure>
+    <p class="lightbox-bar"><a href="#film-3" aria-label="Previous film">&larr; Previous</a><span class="lightbox-count">1 of 3</span><a href="#film-2" aria-label="Next film">Next &rarr;</a><a href="#films-closed">Close</a></p>
+  </div>
+  <div class="lightbox film" id="film-2">
+    <a class="lightbox-backdrop" href="#films-closed" aria-label="Close the film"></a>
+    <figure>
+      <video controls playsinline preload="none" poster="archive/inclusion-circle.jpg" width="540" height="720"><source src="archive/inclusion-circle.mp4" type="video/mp4"></video>
+      <figcaption class="film-cap">The whole yard drums: classes gather round the red drums while our leader claps the beat.</figcaption>
+    </figure>
+    <p class="lightbox-bar"><a href="#film-1" aria-label="Previous film">&larr; Previous</a><span class="lightbox-count">2 of 3</span><a href="#film-3" aria-label="Next film">Next &rarr;</a><a href="#films-closed">Close</a></p>
+  </div>
+  <div class="lightbox film" id="film-3">
+    <a class="lightbox-backdrop" href="#films-closed" aria-label="Close the film"></a>
+    <figure>
+      <video controls playsinline preload="none" poster="archive/inclusion-all-abilities.jpg" width="540" height="720"><source src="archive/inclusion-all-abilities.mp4" type="video/mp4"></video>
+      <figcaption class="film-cap">Everyone gets a turn: students of all abilities keep the rhythm on the tall red drums.</figcaption>
+    </figure>
+    <p class="lightbox-bar"><a href="#film-2" aria-label="Previous film">&larr; Previous</a><span class="lightbox-count">3 of 3</span><a href="#film-1" aria-label="Next film">Next &rarr;</a><a href="#films-closed">Close</a></p>
+  </div>
+</section>
+
+<!-- wave: archive cream → warm paper -->
 <svg class="wave" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true" focusable="false">
   <path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" fill="#fde8c0"/>
-  <path d="M0,0 L0,60 C360,0 1080,60 1440,20 L1440,0 Z" fill="#176F67"/>
+  <path d="M0,0 L0,60 C360,0 1080,60 1440,20 L1440,0 Z" fill="#fff6e8"/>
 </svg>
 
 <section class="show-section" id="constellations" aria-labelledby="constellations-title">
@@ -144,222 +410,6 @@
     <a class="lightbox-backdrop" href="#photos" aria-label="Close the photo"></a>
     <figure><img src="gallery/gallery (8).jpg" alt="Two performers in silhouette, face to face against a white screen, their bodies filled with projected blues, greens and reds." width="341" height="512" loading="lazy" decoding="async"></figure>
     <p class="lightbox-bar"><a href="#photo-5" aria-label="Previous photo">&larr; Previous</a><span class="lightbox-count">6 of 6</span><a href="#photo-1" aria-label="Next photo">Next &rarr;</a><a href="#photos">Close</a></p>
-  </div>
-</section>
-
-<section class="archive" id="archive" aria-labelledby="archive-title">
-  <div class="archive-inner">
-
-    <p class="archive-eyebrow">The Archive &nbsp;·&nbsp; Season One</p>
-    <h2 class="archive-title" id="archive-title">A Year in <em>Three Acts</em></h2>
-    <p class="archive-sub">Everything we’ve made together since the village began, written down the way theater people keep their memories: as a script.</p>
-    <p class="archive-masthead"><span>Vol. 1</span><span>Winter – Fall 2026</span><span>Ten Scenes</span><span>Admit All</span></p>
-
-    <!-- prologue -->
-    <div class="act">
-      <div class="act-mark">
-        <span class="act-num amp" aria-hidden="true">&amp;</span>
-        <p class="act-label">Before the Curtain</p>
-        <h3 class="act-name">Prologue</h3>
-      </div>
-      <ol class="scenes">
-        <li class="scene">
-          <div class="stub"><div class="stub-in"><span class="stub-top">Jan</span><span class="stub-mid">19</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap tilt-l tape-o">
-              <img src="archive/lacma.jpg" alt="Four of us, two grown-ups and two kids, in matching Arts &amp; Healing Initiative shirts beside our drums on the LACMA plaza." width="360" height="428" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Drum Circle</p>
-            <h4 class="scene-title">Family Day at LACMA</h4>
-            <p class="scene-place">Los Angeles County Museum of Art</p>
-            <p class="scene-dir">[Enter four hundred strangers. The Los Angeles skyline plays the backdrop.]</p>
-            <p class="scene-text">Invited to represent multigenerational artistry, our family, kids included, led a community drum circle for some four hundred people of all ages.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <!-- act one -->
-    <div class="act">
-      <div class="act-mark">
-        <span class="act-num" aria-hidden="true">I</span>
-        <p class="act-label">Act One &nbsp;·&nbsp; Spring</p>
-        <h3 class="act-name">The Village Begins</h3>
-      </div>
-      <ol class="scenes">
-        <li class="scene">
-          <div class="stub teal"><div class="stub-in"><span class="stub-top">Apr</span><span class="stub-mid">21</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Founding</p>
-            <h4 class="scene-title">Hello, Friends!</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
-            <p class="scene-dir">[A backyard in Van Nuys. Lights up.]</p>
-            <p class="scene-text">Takes a Village launches as a nonprofit with one promise to start: stage a play we had always wanted to do together, right where the village itself began.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub"><div class="stub-in"><span class="stub-top">May</span><span class="stub-mid sm">8–23</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; First Production</p>
-            <h4 class="scene-title">Constellations</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
-            <p class="scene-dir">[The backyard becomes a theater.]</p>
-            <ul class="bill">
-              <li><span>Directed by</span><i aria-hidden="true"></i><span>Jose Chavarry</span></li>
-              <li><span>Produced by</span><i aria-hidden="true"></i><span>Molly Jackson</span></li>
-            </ul>
-            <a class="scene-link" href="#constellations">See the production &uarr;</a>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="intermission">
-      <div>
-        <p class="intermission-word">Intermission</p>
-        <p class="intermission-note">House lights up</p>
-      </div>
-    </div>
-
-    <!-- act two -->
-    <div class="act">
-      <div class="act-mark">
-        <span class="act-num" aria-hidden="true">II</span>
-        <p class="act-label">Act Two &nbsp;·&nbsp; Summer</p>
-        <h3 class="act-name">The Village Travels</h3>
-      </div>
-      <ol class="scenes">
-        <li class="scene">
-          <div class="stub teal"><div class="stub-in"><span class="stub-top">Summer</span><span class="stub-mid sm">July</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap tilt-l">
-              <img src="archive/special-camp.jpg" alt="A drum circle mid-song: campers in red Special Camp shirts sit at their drums while two dancers cross the floor." width="360" height="360" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Drumming</p>
-            <h4 class="scene-title">Special Camp Joins the Village</h4>
-            <p class="scene-place">With Special Camp</p>
-            <p class="scene-dir">[Enter the campers, each with a rhythm of their own.]</p>
-            <p class="scene-text">We had the privilege of making music with students with special needs, a room full of creativity and joyful expression. Some days you feel like you are living your purpose. This was one of them.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub"><div class="stub-in"><span class="stub-top">Summer</span><span class="stub-mid sm">Aug</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap wide tape-o">
-              <img src="archive/csun.jpg" alt="Three people seated on a stage, each with a hand drum, the one in the middle talking with her hands." width="360" height="266" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Teacher Workshop</p>
-            <h4 class="scene-title">Arts in Education at CSUN</h4>
-            <p class="scene-place">California State University, Northridge</p>
-            <p class="scene-dir">[A room full of teachers. Each one is handed a drum.]</p>
-            <p class="scene-text">A professional development day on the power of the arts in the classroom. Our session used drumming to teach leadership, teamwork, self-expression, and the confidence to take positive risks.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <!-- act three -->
-    <div class="act">
-      <div class="act-mark">
-        <span class="act-num" aria-hidden="true">III</span>
-        <p class="act-label">Act Three &nbsp;·&nbsp; Fall</p>
-        <h3 class="act-name">The Turning Season</h3>
-      </div>
-      <ol class="scenes">
-        <li class="scene">
-          <div class="stub teal"><div class="stub-in"><span class="stub-top">Monthly</span><span class="stub-mid sm">Fall</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap tilt-l tape-o">
-              <img src="archive/note-to-self.jpg" alt="A table at Golden Hour Studio crowded with candles, jewelry, little pumpkins and handmade gifts." width="360" height="480" loading="lazy" decoding="async">
-              <figcaption>Photo: Golden Hour Studio</figcaption>
-            </figure>
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Art &amp; Journaling Club</p>
-            <h4 class="scene-title">Note to Self</h4>
-            <p class="scene-place">With Golden Hour Studio &nbsp;·&nbsp; El Sereno</p>
-            <p class="scene-dir">[The season turns. Pens out.]</p>
-            <p class="scene-text">An evening of guided prompts, reflection, and art made in community, returning each month with a new theme.</p>
-            <ul class="bill">
-              <li><span>Fall Equinox</span><i aria-hidden="true"></i><span>Sept 22</span></li>
-              <li><span>Magic &amp; Spells</span><i aria-hidden="true"></i><span>Oct 21</span></li>
-            </ul>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub"><div class="stub-in"><span class="stub-top">Oct</span><span class="stub-mid">26</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap">
-              <img src="archive/full-moon.jpg" alt="Two people, one in a witch’s hat, under strings of colored lights in the backyard at The Village at night." width="360" height="480" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Gathering</p>
-            <h4 class="scene-title">Full Moon at The Village</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
-            <p class="scene-dir">[Enter fifty witches. The Village glows.]</p>
-            <p class="scene-text">We celebrated the full moon with about fifty witches, and the backyard lit up with an abundance of energy. Thank you to every Villager who blessed us with their presence.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub teal"><div class="stub-in"><span class="stub-top">Nov</span><span class="stub-mid">22</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster tilt-l tape-o">
-              <a class="poster-open" href="#poster-unmasked"><img src="archive/unmasked.jpg" alt="Poster for Unmasked: The Actor’s Journey, a hand lifting a golden mask beside a red curtain." width="360" height="360" loading="lazy" decoding="async"></a>
-            </figure>
-            <p class="scene-kind">Scene 3 &nbsp;·&nbsp; Acting Workshop</p>
-            <h4 class="scene-title">Unmasked: The Actor’s Journey</h4>
-            <p class="scene-place">Casa 0101 &nbsp;·&nbsp; Boyle Heights</p>
-            <p class="scene-dir">[Strip away the performance. Find the truth.]</p>
-            <p class="scene-text">A workshop to open a company’s very first rehearsal. Working with kids is fun. Working with big kids gets deep.</p>
-            <ul class="bill">
-              <li><span>Instructor</span><i aria-hidden="true"></i><span>Ray Auxais</span></li>
-            </ul>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub"><div class="stub-in"><span class="stub-top">Dec</span><span class="stub-mid">6</span><span class="stub-foot">2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap wide tilt-l">
-              <img src="archive/chanukah.jpg" alt="A ring of red drums inside Northridge Fashion Center, families seated and playing while shoppers gather to watch." width="360" height="202" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Scene 4 &nbsp;·&nbsp; Drumming</p>
-            <h4 class="scene-title">Chanukah in Northridge</h4>
-            <p class="scene-place">With Chabad of Northridge &nbsp;·&nbsp; Northridge Fashion Center</p>
-            <p class="scene-dir">[A shopping mall at dusk. The grand menorah is lit. Enter the drums.]</p>
-            <p class="scene-text">We brought our drums to Chabad of Northridge’s family Chanukah celebration and felt the power, energy and joy of drumming together. A beautiful new collaboration, lots of smiles and, of course, latkes.</p>
-          </div>
-        </li>
-        <li class="scene">
-          <div class="stub teal"><div class="stub-in"><span class="stub-top">Inclusion</span><span class="stub-mid sm">Week</span><span class="stub-foot">Dec 2026</span></div></div>
-          <div class="scene-body">
-            <figure class="scene-poster snap tape-o">
-              <img src="archive/inclusion-week.jpg" alt="On a sunny schoolyard, a girl throws her arms up beside our drum leader while classmates wait at a row of red drums." width="360" height="480" loading="lazy" decoding="async">
-            </figure>
-            <p class="scene-kind">Scene 5 &nbsp;·&nbsp; Drumming</p>
-            <h4 class="scene-title">Inclusion Week at O’Melveny</h4>
-            <p class="scene-place">With Inclusion Matters &nbsp;·&nbsp; O’Melveny Elementary, San Fernando</p>
-            <p class="scene-dir">[A schoolyard in full sun. Drums in a row. Everyone gets a turn.]</p>
-            <p class="scene-text">Inclusion Week celebrates people of all abilities. We joined Inclusion Matters to bring the students together to learn, play and build friendships, because our communities are stronger when we are all together.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-
-    <div class="curtain-call">
-      <p class="scene-dir">[Exeunt, pursued by a drum circle.]</p>
-      <p class="cc-title">End of Season One</p>
-      <p class="cc-text">Season Two is still being written. Catch the next scene as it happens.</p>
-      <a class="ig-link on-light" href="https://www.instagram.com/takes.a.village.la/" target="_blank" rel="noopener" aria-label="Takes a Village on Instagram">
-        <svg aria-hidden="true" focusable="false"><use href="#ig-icon"/></svg>
-        @takes.a.village.la
-      </a>
-      <p class="cc-top"><a class="scene-link" href="#top">Back to the top &uarr;</a></p>
-    </div>
-
-  </div>
-  <!-- large view of the Unmasked poster; shown by the :target rule on .lightbox, like the gallery -->
-  <span class="lightbox-rest" id="poster-closed"></span>
-  <div class="lightbox" id="poster-unmasked" style="--ar:1; --cap:360px">
-    <a class="lightbox-backdrop" href="#poster-closed" aria-label="Close the poster"></a>
-    <figure><img src="archive/unmasked.jpg" alt="Poster for Unmasked: The Actor’s Journey, a hand lifting a golden mask beside a red curtain." width="360" height="360" loading="lazy" decoding="async"></figure>
-    <p class="lightbox-bar"><span class="lightbox-count">Unmasked: The Actor’s Journey</span><a href="#poster-closed">Close</a></p>
   </div>
 </section>
 
