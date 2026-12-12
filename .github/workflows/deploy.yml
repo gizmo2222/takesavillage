@@ -43,6 +43,12 @@ jobs:
           put archive/unmasked.jpg /home/takesavillage/takesavillage.la/archive/unmasked.jpg
           put archive/chanukah.jpg /home/takesavillage/takesavillage.la/archive/chanukah.jpg
           put archive/inclusion-week.jpg /home/takesavillage/takesavillage.la/archive/inclusion-week.jpg
+          put archive/inclusion-conductor.mp4 /home/takesavillage/takesavillage.la/archive/inclusion-conductor.mp4
+          put archive/inclusion-conductor.jpg /home/takesavillage/takesavillage.la/archive/inclusion-conductor.jpg
+          put archive/inclusion-circle.mp4 /home/takesavillage/takesavillage.la/archive/inclusion-circle.mp4
+          put archive/inclusion-circle.jpg /home/takesavillage/takesavillage.la/archive/inclusion-circle.jpg
+          put archive/inclusion-all-abilities.mp4 /home/takesavillage/takesavillage.la/archive/inclusion-all-abilities.mp4
+          put archive/inclusion-all-abilities.jpg /home/takesavillage/takesavillage.la/archive/inclusion-all-abilities.jpg
           SFTP
 
       - name: Confirm
