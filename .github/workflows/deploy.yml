@@ -41,6 +41,8 @@ jobs:
           put archive/note-to-self.jpg /home/takesavillage/takesavillage.la/archive/note-to-self.jpg
           put archive/full-moon.jpg /home/takesavillage/takesavillage.la/archive/full-moon.jpg
           put archive/unmasked.jpg /home/takesavillage/takesavillage.la/archive/unmasked.jpg
+          put archive/chanukah.jpg /home/takesavillage/takesavillage.la/archive/chanukah.jpg
+          put archive/inclusion-week.jpg /home/takesavillage/takesavillage.la/archive/inclusion-week.jpg
           SFTP
 
       - name: Confirm
