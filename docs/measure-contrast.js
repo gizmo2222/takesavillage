@@ -77,6 +77,18 @@
     // the large photo view sits on a 94% dark sheet; measured over white, its lightest case
     ['.lightbox-bar a', 'Photo view links'],
     ['.lightbox-count', 'Photo view count'],
+    // B23: the Village Toy Theater (built by theater.js) and the Inclusion Week films
+    ['.th-act', 'Theater marquee act line'],
+    ['.th-title', 'Theater marquee title'],
+    ['.th-note', 'Theater prompter note on the stage lip'],
+    ['.th-lever', 'Theater Rewind/Forward lever'],
+    ['.th-count', 'Theater scene count'],
+    ['.th-reel-cue', 'Theater ticket reel cue'],
+    ['.th-when', 'Theater program date'],
+    ['.th-playbill-toggle', 'Theater playbill toggle'],
+    ['.film-cue', 'Film strip cue'],
+    ['.film-name', 'Film strip names'],
+    ['.film-cap', 'Film view caption'],
   ];
   // the not-found page (missing.html) has its own short list
   const lostTargets = [
