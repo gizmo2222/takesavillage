@@ -29,6 +29,7 @@ Colours: teal `#2EADA3`, cream `#FFF6E8`, warm `#FDE8C0`, brown `#5C3317` (see `
 - **Announce a new production:** edit the "What's next" line at the end of the Intro (`p.next-note`). To feature it fully, add a section after the Intro that copies the Past Production section's layout (flier, dates, venue, credits), move `id="upcoming"` onto it, and recolour the waves either side by the rule above.
 - **After a production closes:** move it into Past Production with a run line (`p.show-run`) in place of its dates, swap in its flier and gallery, and add it to the archive as a scene. Give a replaced image a new file name or a `?v=` query so returning visitors get the new copy.
 - **Add gallery photos:** put them in `gallery/`, add an `<img>` with real `width`/`height` to the strip and a matching large view (`div.lightbox`; renumber the ids, the Previous/Next links and the "N of 6" counts), **and** add a matching `put` line to the deploy workflow — it uploads each file by name.
+- **Add an archive scene photo:** `.\tools\Add-ArchivePhoto.ps1 -Source <photo> -Name <name>` saves a 360px copy as `archive\<name>.jpg`, adds its `put` line to the deploy workflow and prints the `width`/`height` for the `<img>` tag (see `tools\README.md`).
 - **New files of any kind** need a `put` line in `.github/workflows/deploy.yml`, or they won't reach the server.
 
 ## Deploy

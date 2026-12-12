@@ -115,6 +115,11 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
   Added Act Three, Scene 4 (Chanukah in Northridge, Dec 6) with no photo; the only images posted
   were Chabad of Northridge's flier. If photos from the evening are posted, add one to the scene.
   Instagram froze in Claude in Chrome; the built-in browser read the profile signed out.
+- Instagram check, 2026-12-11: level up to the Dec 11 post. Scene 4 got a still from the Dec 10 video
+  post (`archive/chanukah.jpg`); that caption says "the last day of Chanukah", but the scene keeps
+  Dec 6 from the flier. Added Scene 5, Inclusion Week at O'Melveny Elementary (Dec 11 post, no exact
+  date given, so its stub reads "Inclusion Week, Dec 2026"); masthead says Ten Scenes. New archive
+  photos go in with `tools\Add-ArchivePhoto.ps1` (resize to 360px plus the deploy `put` line).
 - Since B16, `docs/measure-contrast.js` measures a short row list on `missing.html` (it detects `.lost`) and the full list on the home page.
 
 ## Decided with Nick, 2026-11-25
