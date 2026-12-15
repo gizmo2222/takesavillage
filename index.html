@@ -6,6 +6,7 @@
   <title>Takes a Village LA · Nonprofit Theater in Los Angeles</title>
   <meta name="description" content="Takes a Village is a Los Angeles nonprofit theater company creating intimate, backyard performances: connection, conversation, and shared experience at The Village in Van Nuys.">
   <meta name="theme-color" content="#2EADA3">
+  <link rel="canonical" href="https://takesavillage.la/">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
@@ -13,16 +14,51 @@
   <meta property="og:title" content="Takes a Village LA · Nonprofit Theater">
   <meta property="og:description" content="A Los Angeles nonprofit theater company creating intimate, backyard performances. Connection, conversation, and shared experience at The Village.">
   <meta property="og:url" content="https://takesavillage.la/">
-  <meta property="og:image" content="https://takesavillage.la/logo.png">
-  <meta property="og:image:alt" content="Takes a Village logo">
+  <meta property="og:image" content="https://takesavillage.la/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Takes a Village logo taped beside a photo of an audience watching a play in a Van Nuys backyard at dusk">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Takes a Village LA · Nonprofit Theater">
   <meta name="twitter:description" content="A Los Angeles nonprofit theater company creating intimate, backyard performances.">
-  <meta name="twitter:image" content="https://takesavillage.la/logo.png">
+  <meta name="twitter:image" content="https://takesavillage.la/og-image.jpg">
 
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="alternate icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TheaterGroup",
+        "@id": "https://takesavillage.la/#org",
+        "name": "Takes a Village LA",
+        "alternateName": "Takes a Village",
+        "url": "https://takesavillage.la/",
+        "logo": "https://takesavillage.la/logo.png",
+        "image": "https://takesavillage.la/og-image.jpg",
+        "description": "A Los Angeles nonprofit theater company: plays in a Van Nuys backyard, drum circles and arts workshops.",
+        "sameAs": ["https://www.instagram.com/takes.a.village.la/"],
+        "areaServed": { "@type": "City", "name": "Los Angeles" },
+        "location": {
+          "@type": "Place",
+          "name": "The Village",
+          "address": { "@type": "PostalAddress", "addressLocality": "Van Nuys", "addressRegion": "CA", "addressCountry": "US" }
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://takesavillage.la/#site",
+        "url": "https://takesavillage.la/",
+        "name": "Takes a Village LA",
+        "publisher": { "@id": "https://takesavillage.la/#org" }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,500..700&family=Nunito:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">

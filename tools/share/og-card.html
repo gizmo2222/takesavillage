@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- The 1200x630 picture shown when takesavillage.la is shared (og-image.jpg).
+     Rendered by tools\Build-SiteImages.ps1; edit the words here, then run it.
+     Paths are relative to this file, so it reads the site's own logo and photo. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,500..700&family=Nunito:wght@600&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #FDE8C0;
+    background-image: radial-gradient(circle at 20% 15%, rgba(255,246,232,0.9), rgba(255,246,232,0) 55%);
+    color: #4A2811;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+  }
+  .taped { position: absolute; background: #fff; padding: 12px; box-shadow: 5px 7px 0 rgba(92,51,23,0.2); }
+  .taped::before {
+    content: ''; position: absolute; z-index: 1; top: -16px; left: 50%;
+    width: 120px; height: 34px; transform: translateX(-50%) rotate(-4deg);
+    background: rgba(62,207,195,0.6);
+  }
+  .taped img { display: block; }
+  .logo { left: 70px; top: 70px; transform: rotate(-3deg); }
+  .logo img { width: 250px; height: auto; }
+  .photo { right: 70px; top: 58px; transform: rotate(3deg); }
+  .photo::before { background: rgba(240,160,48,0.72); }
+  .photo img { width: 360px; height: 480px; object-fit: cover; }
+  .words { position: absolute; left: 384px; top: 96px; width: 340px; }
+  .tagline { font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; color: #176F67; }
+  h1 { margin-top: 18px; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 54px; line-height: 1.02; color: #B4530C; }
+  .line { margin-top: 22px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 27px; line-height: 1.32; }
+  .url { position: absolute; left: 70px; bottom: 52px; font-size: 24px; color: #176F67; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="taped logo"><img src="../../logo.png" alt=""></div>
+  <div class="words">
+    <p class="tagline">Los Angeles · Nonprofit</p>
+    <h1>Takes a Village LA</h1>
+    <p class="line">Plays in a Van Nuys backyard, drum circles and arts workshops.</p>
+  </div>
+  <div class="taped photo"><img src="../../gallery/gallery (6).jpg" alt=""></div>
+  <p class="url">takesavillage.la</p>
+</body>
+</html>

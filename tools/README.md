@@ -6,3 +6,5 @@
 | `Test-AddArchivePhoto.ps1` | Test for the above, on a scratch folder | `.\tools\Test-AddArchivePhoto.ps1` |
 | `Add-ArchiveVideo.ps1` | Encode a clip to a small web MP4 (max 540 wide, sound kept) plus a poster JPEG in `archive\` and add put lines for both | `.\tools\Add-ArchiveVideo.ps1 -Source "$env:DOWNLOADS\circle.mp4" -Name inclusion-circle -PosterAt 2` |
 | `Test-AddArchiveVideo.ps1` | Test for the above, on a scratch folder (needs ffmpeg) | `.\tools\Test-AddArchiveVideo.ps1` |
+| `Build-SiteImages.ps1` | Render the social share picture `og-image.jpg` (from `tools\share\og-card.html`) and the icon set (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, from `favicon.svg`) with headless Chrome and Pillow | `.\tools\Build-SiteImages.ps1` |
+| `Test-BuildSiteImages.ps1` | Test for the above, on a scratch folder (needs Chrome or Edge, Pillow, internet) | `.\tools\Test-BuildSiteImages.ps1` |

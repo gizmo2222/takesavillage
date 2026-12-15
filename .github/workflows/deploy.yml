@@ -24,6 +24,14 @@ jobs:
           put site.js /home/takesavillage/takesavillage.la/site.js
           put theater.js /home/takesavillage/takesavillage.la/theater.js
           put constellations-flier.jpg /home/takesavillage/takesavillage.la/constellations-flier.jpg
+          put og-image.jpg /home/takesavillage/takesavillage.la/og-image.jpg
+          put favicon.ico /home/takesavillage/takesavillage.la/favicon.ico
+          put apple-touch-icon.png /home/takesavillage/takesavillage.la/apple-touch-icon.png
+          put icon-192.png /home/takesavillage/takesavillage.la/icon-192.png
+          put icon-512.png /home/takesavillage/takesavillage.la/icon-512.png
+          put site.webmanifest /home/takesavillage/takesavillage.la/site.webmanifest
+          put robots.txt /home/takesavillage/takesavillage.la/robots.txt
+          put sitemap.xml /home/takesavillage/takesavillage.la/sitemap.xml
           put index.html /home/takesavillage/takesavillage.la/index.html
           put missing.html /home/takesavillage/takesavillage.la/missing.html
           put logo.png /home/takesavillage/takesavillage.la/logo.png

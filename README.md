@@ -34,6 +34,14 @@ Colours: teal `#2EADA3`, cream `#FFF6E8`, warm `#FDE8C0`, brown `#5C3317` (see `
 - **Add an archive scene photo:** `.\tools\Add-ArchivePhoto.ps1 -Source <photo> -Name <name>` saves a 360px copy as `archive\<name>.jpg`, adds its `put` line to the deploy workflow and prints the `width`/`height` for the `<img>` tag (see `tools\README.md`).
 - **New files of any kind** need a `put` line in `.github/workflows/deploy.yml`, or they won't reach the server.
 
+## Search and sharing
+
+`robots.txt`, `sitemap.xml` (add every new page), the canonical link and the `TheaterGroup` JSON-LD in
+`index.html`'s head, and the icon set (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`,
+`icon-192.png`, `icon-512.png`, `site.webmanifest`). `og-image.jpg` is the 1200x630 picture shown when
+the site is shared; it and the PNG icons are rendered by `.\tools\Build-SiteImages.ps1` from
+`tools\share\og-card.html` and `favicon.svg`. The plan and what is still to do: `docs/SEO-PLAN.md`.
+
 ## Deploy
 
 Every push to `master` runs `.github/workflows/deploy.yml`, which uploads the files over SFTP to `takesavillage.la` (DreamHost). It can also be run from **Run workflow** on the Actions tab.
