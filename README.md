@@ -4,7 +4,7 @@ Website for **Takes a Village**, a Los Angeles nonprofit theater company staging
 
 Live at **[takesavillage.la](https://takesavillage.la/)**.
 
-One static page (`index.html`), a not-found page (`missing.html`) and one stylesheet (`site.css`, shared by every page). No build step and no server code. Two small deferred scripts, home page only, no libraries. `site.js` enhances the large photo and film views: Escape closes one, opening, stepping or closing one adds no Back step, and a film pauses when its view closes; with it off they work as before, through CSS `:target`. `theater.js` builds the Village Toy Theater from the Archive's playbill (see below); with it off the playbill shows as plain HTML. When `site.css`, `site.js` or `theater.js` changes, bump the `?v=` number where each page links it so returning visitors get the new copy.
+One static home page (`index.html`) that holds the whole site, a page per production for search engines (`constellations/index.html`, see "Search and sharing"), a not-found page (`missing.html`) and one stylesheet (`site.css`, shared by every page). Fonts are served from `fonts/` (no Google requests). No build step and no server code. Two small deferred scripts, no libraries: `site.js` on the home and production pages, `theater.js` on the home page only. `site.js` enhances the large photo and film views: Escape closes one, opening, stepping or closing one adds no Back step, and a film pauses when its view closes; with it off they work as before, through CSS `:target`. `theater.js` builds the Village Toy Theater from the Archive's playbill (see below); with it off the playbill shows as plain HTML. When `site.css`, `site.js` or `theater.js` changes, bump the `?v=` number where each page links it so returning visitors get the new copy.
 
 `missing.html` is what DreamHost shows for any address that has no page (its Apache looks for that name in the site folder, so no `.htaccess` is needed). It is served at the missing address, so its links and asset paths start with `/`. Keep its menu links (`/#upcoming` and so on) in step with the home page's.
 
@@ -26,7 +26,7 @@ Colours: teal `#2EADA3`, cream `#FFF6E8`, warm `#FDE8C0`, brown `#5C3317` (see `
 
 ## Common updates
 
-- **Announce a new production:** edit the "What's next" line at the end of the Intro (`p.next-note`). To feature it fully, add a section after the Intro that copies the Past Production section's layout (flier, dates, venue, credits), move `id="upcoming"` onto it, and recolour the waves either side by the rule above.
+- **Announce a new production:** edit the "What's next" line at the end of the Intro (`p.next-note`). To feature it fully, add a section after the Intro that copies the Past Production section's layout (flier, dates, venue, credits), move `id="upcoming"` onto it, and recolour the waves either side by the rule above. For search, also give it a production page: copy `constellations/` to a folder named after the show, change the words, dates, credits, photos and the `TheaterEvent` JSON-LD (add `offers` with the ticket link and price, and show times in `startDate`), add it to `sitemap.xml` and give the folder a `-mkdir` and `put` line in the deploy workflow. Link it from the "What's next" line and the show section.
 - **After a production closes:** move it into Past Production with a run line (`p.show-run`) in place of its dates, swap in its flier and gallery, and add it to the archive as a scene. Give a replaced image a new file name or a `?v=` query so returning visitors get the new copy.
 - **Add gallery photos:** put them in `gallery/`, add an `<img>` with real `width`/`height` to the strip and a matching large view (`div.lightbox`; renumber the ids, the Previous/Next links and the "N of 6" counts), **and** add a matching `put` line to the deploy workflow — it uploads each file by name.
 - **Add an archive scene:** copy an `li.scene` in the playbill and put the new one **at the top** of its act (newest first; a new act goes above Act Three, with the scene numbers in `.scene-kind` counting up within the act). Give it a `data-backdrop`: one of `schoolyard`, `menorah`, `casa`, `moonyard`, `candles`, `csun`, `camp`, `stars`, `founding`, `lacma` or `bare` (plain boards). A new painted backdrop or toy is an entry in `BACKDROPS` and `TOYS` in `theater.js`. The theater picks the scene up by itself, counts it in "Scene N of M" and adds its stub to the reel; change "Ten Scenes" in the masthead.
@@ -41,6 +41,12 @@ Colours: teal `#2EADA3`, cream `#FFF6E8`, warm `#FDE8C0`, brown `#5C3317` (see `
 `icon-192.png`, `icon-512.png`, `site.webmanifest`). `og-image.jpg` is the 1200x630 picture shown when
 the site is shared; it and the PNG icons are rendered by `.\tools\Build-SiteImages.ps1` from
 `tools\share\og-card.html` and `favicon.svg`. The plan and what is still to do: `docs/SEO-PLAN.md`.
+
+Production pages (`/constellations/` today) repeat a show section as a page of its own, with its own title, description, canonical link and `TheaterEvent` JSON-LD, so a search for the show can land on it. The home page stays the whole site; its show section links to the page with one line. Every path on a production page starts at the site root (`/site.css`, `/gallery/...`). `docs/measure-contrast.js` checks a production page with its own list (it looks for `main.production`).
+
+`www.takesavillage.la` redirects to `takesavillage.la`: the deploy workflow merges `.github/htaccess-www.conf` into the server's own `.htaccess` (keeping the rest, a copy of the original saved once as `.htaccess.before-www`) and puts the original back if the site stops answering.
+
+Fonts: `.\tools\Update-Fonts.ps1` downloads the Latin subset of the three Google fonts into `fonts/` and writes the `@font-face` block at the top of `site.css`; bump `site.css?v=` afterwards.
 
 ## Deploy
 

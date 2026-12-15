@@ -20,6 +20,12 @@ jobs:
           sudo apt-get install -y sshpass > /dev/null 2>&1
           sshpass -e sftp -o UserKnownHostsFile=.github/known_hosts -o StrictHostKeyChecking=yes \
             ${{ secrets.SFTP_USER }}@takesavillage.la <<'SFTP'
+          -mkdir /home/takesavillage/takesavillage.la/fonts
+          put fonts/baloo2-normal.woff2 /home/takesavillage/takesavillage.la/fonts/baloo2-normal.woff2
+          put fonts/fraunces-italic.woff2 /home/takesavillage/takesavillage.la/fonts/fraunces-italic.woff2
+          put fonts/fraunces-normal.woff2 /home/takesavillage/takesavillage.la/fonts/fraunces-normal.woff2
+          put fonts/nunito-italic.woff2 /home/takesavillage/takesavillage.la/fonts/nunito-italic.woff2
+          put fonts/nunito-normal.woff2 /home/takesavillage/takesavillage.la/fonts/nunito-normal.woff2
           put site.css /home/takesavillage/takesavillage.la/site.css
           put site.js /home/takesavillage/takesavillage.la/site.js
           put theater.js /home/takesavillage/takesavillage.la/theater.js
@@ -34,6 +40,8 @@ jobs:
           put sitemap.xml /home/takesavillage/takesavillage.la/sitemap.xml
           put index.html /home/takesavillage/takesavillage.la/index.html
           put missing.html /home/takesavillage/takesavillage.la/missing.html
+          -mkdir /home/takesavillage/takesavillage.la/constellations
+          put constellations/index.html /home/takesavillage/takesavillage.la/constellations/index.html
           put logo.png /home/takesavillage/takesavillage.la/logo.png
           put favicon.svg /home/takesavillage/takesavillage.la/favicon.svg
           -mkdir /home/takesavillage/takesavillage.la/gallery
@@ -59,6 +67,47 @@ jobs:
           put archive/inclusion-all-abilities.mp4 /home/takesavillage/takesavillage.la/archive/inclusion-all-abilities.mp4
           put archive/inclusion-all-abilities.jpg /home/takesavillage/takesavillage.la/archive/inclusion-all-abilities.jpg
           SFTP
+
+      # Adds the www-to-bare-domain redirect (.github/htaccess-www.conf) to the server's own
+      # .htaccess, keeping whatever else is in it. The first time, the server's file is kept as
+      # .htaccess.before-www (Apache never serves .ht* files). If the site stops answering 200
+      # afterwards, the server's file is put back as it was.
+      - name: Merge the www redirect into .htaccess
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+          R: /home/takesavillage/takesavillage.la
+        run: |
+          set -eu
+          sftp_run() {
+            sshpass -e sftp -o UserKnownHostsFile=.github/known_hosts -o StrictHostKeyChecking=yes \
+              ${{ secrets.SFTP_USER }}@takesavillage.la
+          }
+          printf -- '-get %s/.htaccess server.htaccess\n' "$R" | sftp_run
+          had_file=no
+          if [ -e server.htaccess ]; then had_file=yes; else : > server.htaccess; fi
+          sed '/^# BEGIN takesavillage-www/,/^# END takesavillage-www/d' server.htaccess > rest.htaccess
+          cat .github/htaccess-www.conf rest.htaccess > merged.htaccess
+          echo "server .htaccess: $had_file, $(wc -l < server.htaccess) lines; merged: $(wc -l < merged.htaccess) lines"
+          if cmp -s merged.htaccess server.htaccess; then echo "already up to date"; exit 0; fi
+          {
+            if [ "$had_file" = yes ] && ! grep -q '^# BEGIN takesavillage-www' server.htaccess; then
+              echo "-put server.htaccess $R/.htaccess.before-www"
+            fi
+            echo "put merged.htaccess $R/.htaccess"
+          } | sftp_run
+          sleep 3
+          apex=$(curl -s -o /dev/null -w '%{http_code}' https://takesavillage.la/)
+          www=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://www.takesavillage.la/)
+          echo "apex: $apex; www: $www"
+          if [ "$apex" != 200 ]; then
+            echo "site not answering 200; putting the server's .htaccess back"
+            if [ "$had_file" = yes ]; then
+              printf 'put server.htaccess %s/.htaccess\n' "$R" | sftp_run
+            else
+              printf 'rm %s/.htaccess\n' "$R" | sftp_run
+            fi
+            exit 1
+          fi
 
       - name: Confirm
         run: echo "✅ Deployed to takesavillage.la"

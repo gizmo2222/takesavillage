@@ -8,3 +8,5 @@
 | `Test-AddArchiveVideo.ps1` | Test for the above, on a scratch folder (needs ffmpeg) | `.\tools\Test-AddArchiveVideo.ps1` |
 | `Build-SiteImages.ps1` | Render the social share picture `og-image.jpg` (from `tools\share\og-card.html`) and the icon set (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, from `favicon.svg`) with headless Chrome and Pillow | `.\tools\Build-SiteImages.ps1` |
 | `Test-BuildSiteImages.ps1` | Test for the above, on a scratch folder (needs Chrome or Edge, Pillow, internet) | `.\tools\Test-BuildSiteImages.ps1` |
+| `Update-Fonts.ps1` | Download the Latin subset of the site's Google fonts into `fonts\`, write their `@font-face` block at the top of `site.css` and add put lines | `.\tools\Update-Fonts.ps1 -WhatIf` |
+| `Test-UpdateFonts.ps1` | Test for the above, on a scratch folder (needs internet) | `.\tools\Test-UpdateFonts.ps1` |

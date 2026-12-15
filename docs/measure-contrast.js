@@ -71,6 +71,7 @@
     ['.stub.teal .stub-foot', 'Stub foot (teal stub)'],
     ['.scene-kind', 'Scene kind'],
     ['.scene-body .scene-link', '"See the production" link'],
+    ['.show-info .scene-link', 'Show section link to its production page'],
     ['.intermission-note', 'Intermission note'],
     ['.social-link', 'Footer Instagram link'],
     ['.copyright', 'Copyright line'],
@@ -100,7 +101,25 @@
     ['.social-link', 'Footer Instagram link'],
     ['.copyright', 'Copyright line'],
   ];
-  const rows = (document.querySelector('.lost') ? lostTargets : targets).map(([sel, label]) => {
+  // a production page (constellations/index.html and later shows) has its own short list
+  const productionTargets = [
+    ['.site-nav a', 'Menu link'],
+    ['.show-eyebrow', 'Production eyebrow'],
+    ['.show-title', 'Production title'],
+    ['.show-presented', 'Production by-line'],
+    ['.show-desc', 'Production blurb'],
+    ['.show-run', 'Run line'],
+    ['.show-run span', 'Run sub-label'],
+    ['.venue', 'Venue'],
+    ['.credits', 'Credits'],
+    ['.show-info .scene-link', 'Link back to the home page'],
+    ['.gallery-heading', '"Opening Night" heading'],
+    ['.gallery-cue', 'Gallery cue line'],
+    ['.lightbox-bar a', 'Photo view links'],
+    ['.lightbox-count', 'Photo view count'],
+    ['.social-link', 'Footer Instagram link'],
+    ['.copyright', 'Copyright line'],
+  ];  const rows = (document.querySelector('.lost') ? lostTargets : document.querySelector('main.production') ? productionTargets : targets).map(([sel, label]) => {
     const el = document.querySelector(sel);
     if (!el) return { label, missing: true };
     const cs = getComputedStyle(el);
