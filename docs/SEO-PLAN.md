@@ -1,6 +1,6 @@
 # Search engine plan for takesavillage.la
 
-Written 2026-12-15 (backlog B24). The rows it adds to `docs/BACKLOG.md` are B25 to B31.
+Written 2026-12-15 (backlog B24). The rows it adds to `docs/BACKLOG.md` are B25 to B31. Done the same day: B27 (www redirect), B28 for Constellations (`/constellations/`), B30 (fonts served from the site), B31 (PageSpeed: home 100 in all four, Constellations 99/100/100/100). Still open: B25, B26 and B29, which need Nick.
 
 ## Where the site stands
 
