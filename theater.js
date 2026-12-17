@@ -556,12 +556,12 @@
     board.classList.remove('flick');
     if (!still()) { void board.offsetWidth; board.classList.add('flick'); }
 
-    // the program: the scene's own words, cloned from the playbill
+    // the program: the scene's own words, cloned from the playbill. At the curtain call it folds
+    // away: the playbill's own curtain call is just below it, and the marquee already names it.
     program.innerHTML = '';
-    var src = calling ? call : s.body;
-    [].forEach.call(src.children, function (child) {
+    program.hidden = calling;
+    [].forEach.call(calling ? [] : s.body.children, function (child) {
       if (child.matches('.scene-poster')) return;
-      if (calling && child.matches('.cc-top')) return;
       if (child.matches('.scene-title')) {
         // the card is far below the marquee, so it names its scene too (a line, not a heading)
         var name = el('p', 'th-prog-title');
@@ -570,7 +570,6 @@
         return;
       }
       var c = child.cloneNode(true);
-      if (c.matches('.cc-title')) c.className = 'th-cc-title';
       if (c.matches('.scene-dir')) typeOut(c, txt(child));
       program.appendChild(c);
     });
@@ -584,7 +583,7 @@
     }
 
     if (calling) {
-      q('.th-bow-title').textContent = txt(call.querySelector('.cc-title'));
+      q('.th-bow-title').textContent = 'Bravo!';
       q('.th-bow-text').textContent = still() ? '[Bows. Applause.]' : '[Bows. Applause. Tickets everywhere.]';
       say('[Exeunt, pursued by a drum circle.]');
       shower();
