@@ -429,7 +429,7 @@
   theater.setAttribute('aria-label', 'The Village Toy Theater: Season One, newest scene first');
   theater.innerHTML =
     '<div class="th-frame">' +
-      '<p class="th-arch" aria-hidden="true"><span>Takes a Village &middot; Season One</span></p>' +
+      '<p class="th-arch" aria-hidden="true"><span>Takes a Village, Season One</span></p>' +
       '<div class="th-marquee"><div class="th-board"><p class="th-act"></p><h3 class="th-title"></h3></div></div>' +
       '<div class="th-stage">' +
         '<div class="th-backdrop" aria-hidden="true"></div>' +
