@@ -340,6 +340,12 @@ main:focus { outline: none; }
   text-underline-offset: 0.2em;
 }
 .next-note a:hover { text-decoration-thickness: 2px; }
+/* the booking line shares the note's look, without a second rule above it */
+.intro .book-note {
+  margin-top: 1rem;
+  padding-top: 0;
+  border-top: 0;
+}
 
 /* ── show section: warm paper, the same sheet as the gallery under it;
    the taped flier is the one dark thing on it ── */
@@ -1713,7 +1719,7 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   text-align: center;
 }
 
-/* the ticket reel: every stub, newest at the left */
+/* the ticket reel: every stub, oldest at the left */
 .th-reel-cue {
   margin-top: 1.1rem;
   font-family: 'Fraunces', Georgia, serif;

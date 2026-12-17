@@ -63,6 +63,12 @@ Ordered by value (3 high), then size (S under an hour, M a session, L several se
 | B30 | Self-host the Google fonts (woff2 in `fonts/`, `@font-face` in `site.css`, put lines) | SEO plan 5 | S | 1 | done 2026-12-15. `tools\Update-Fonts.ps1` (+ test) saved the Latin subset (five variable woff2, 263 KB) to `fonts/` and wrote the `@font-face` block at the top of `site.css`; Google font links and preconnects gone from every page; `site.css?v=9`. No requests leave the site (checked in the browser), all five families load. Live fonts serve `font/woff2`. |
 | B31 | PageSpeed Insights on the live page at phone width, fix what is red | SEO plan 5 | S | 1 | done 2026-12-15 (repeat quarterly; the keyless API was over quota, so pagespeed.web.dev). Mobile: home 100/100/100/100 (LCP 0.9 s), `/constellations/` 99/100/100/100 (LCP 2.0 s, the flier). Nothing red. Largest yellow item: "Improve image delivery" (flier and gallery are larger than shown; a 680px flier would cut the production page's LCP). |
 | B32 | Home page design pass: event snapshots in the hero, no archive discs, sentence-case labels, archive heading in one color | Nick, 2026-12-17 | M | 3 | done 2026-12-17, live (deploy run 50150852900). Hero is `div.callboard`: logo plus `gallery (3)`, `csun` and `gallery (1)` (files already on the server, no new `put` lines), pinned up in turn on load. `.archive::before/::after` discs and `.archive-title em` removed. Tagline, by-line, run, act, scene and intermission labels are sentence case; dots joining phrases and text-link arrows gone, also on `constellations/`. Checked at 1280 and 390 on all three pages: no overflow, contrast fails or missing rows (49 on home). |
+| B33 | Toy theater direction: oldest ticket at the left, reel opens scrolled to the newest, so Rewind, the left arrow key and the tickets agree; reword the reel cue ("newest at the left") | Critique 3, P1 | S | 3 | built 2026-12-17 on branch `b33-b34`, not live: waits for Nick's okay on B34's wording. Rewind, Forward, the arrow keys and all ten tickets checked at 1280, Rewind and tickets at 390. Also fixed: the note on the stage lip kept the last scene's text. |
+| B34 | One line inviting schools and groups to message on Instagram about drum circles and workshops, until B5c and B5d land | Critique 3, P1 | S | 3 | built 2026-12-17 on branch `b33-b34`, not live: waits for Nick's okay on the wording. `p.book-note` under the "What's next" line, two contrast rows added (51 on home, no fails at 1280 or 390). Remove or repoint it when B5d lands. |
+| B35 | Trim the home page's Constellations section to flier, dates and the link; the six photos and their large views live only on `/constellations/`. Update the gallery rows in `docs/measure-contrast.js` | Critique 3, P2 | M | 2 | todo |
+| B36 | Toy theater content: scene title on the program card, the "Photo: Golden Hour Studio" credit, a production photo for the Constellations scene | Critique 3, P2 | S | 2 | todo |
+| B37 | Curtain call: say "End of Season One" fewer than four times at once, and add a second Donate button, identical to the hero's, beside the Instagram link | Critique 3, P2 | S | 2 | todo |
+| B38 | Small items: current page marked in the `/constellations/` menu, larger credits, leftover dots (theater arch, footer) and the arrow on "Back to the top", "swipe" wording on desktop, a faint 1px line where the teal intro meets its waves (seen in a scaled preview; check at real size); then a polish pass | Critique 3, P3 | S | 1 | todo |
 
 ## Interactive archive (B23)
 
@@ -158,7 +164,7 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
   both widths (how to run it is in its header).
 - Before running `docs/measure-contrast.js`, finish the fade-ins
   (`document.getAnimations().forEach(a => a.finish())`) or the hero and intro rows read ratio 1.
-- `site.css` is at `?v=10` (B32; `index.html`, `missing.html` and `constellations/index.html` link it, bump all three). `site.js` is at `?v=3` (B18, B20, B23; `index.html` only); bump it when it changes. `.archive` must stay `overflow: clip`, not `hidden`, or the sticky act marks stop sticking. A new large view needs no JS change if it uses the `.lightbox` markup and its opener has class `shot` or `poster-open`. Large views (`.lightbox`) take an optional `--cap` (max height, default 640px) for images smaller than the gallery's.
+- `site.css` is at `?v=11` (B34; `index.html`, `missing.html` and `constellations/index.html` link it, bump all three). `theater.js` is at `?v=2` (B33). `site.js` is at `?v=3` (B18, B20, B23); bump it when it changes. `.archive` must stay `overflow: clip`, not `hidden`, or the sticky act marks stop sticking. A new large view needs no JS change if it uses the `.lightbox` markup and its opener has class `shot` or `poster-open`. Large views (`.lightbox`) take an optional `--cap` (max height, default 640px) for images smaller than the gallery's.
 - `gallery/gallery (4).jpg` and `(5).jpg` are no longer on the page (B8). Nick may delete them from
   the repo and the server; a session should not.
 - Since B22 the copy uses curly apostrophes (`’`, U+2019); new text should too, not `'` or `&#39;`.
@@ -184,3 +190,9 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
 - Later the same day: B17, remove the hero discs (on `missing.html` too); B18, add the small
   deferred `site.js` as recommended. Both rows are todo again. B5a is still waiting for Nick.
 - Later still: B20 runs now on the pages as they stand; B21 is the Offerings page's own pass.
+
+## Decided with Nick, 2026-12-17 (critique 3)
+
+- Scope is everything in critique 3 (B33 to B38); B33 and B34 go first, together.
+- The home page may be trimmed: the Constellations photos live only on the production page.
+- A second, identical Donate button may go at the curtain call. The hero's stays as it is.
