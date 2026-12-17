@@ -2,7 +2,8 @@
 // .playbill in index.html, newest first) and builds a paper toy theater above it: proscenium,
 // curtains that sweep between scenes, a painted backdrop per scene (picked by the scene's
 // data-backdrop), the scene's photo on a stick, a marquee title, the stage direction typing out,
-// a ticket-stub reel (newest at the left), Rewind/Forward, arrow keys and swipes.
+// a ticket-stub reel (oldest at the left, newest at the right, so Rewind and the left arrow key
+// both move left along it), Rewind/Forward, arrow keys and swipes.
 // Toys: drums on the stage lip (Web Audio, synthesized; silent until a drum is first tapped),
 // one toy per backdrop (the moon and its witches, the menorah, the golden mask, ...), a ticket
 // shower at the curtain call and a stagehand who sometimes peeks out of the wings.
@@ -447,7 +448,7 @@
       '<p class="th-count"></p>' +
       '<button type="button" class="th-lever th-fwd"><span>Forward</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 6l8 6-8 6zM3 6l8 6-8 6z" fill="currentColor"/></svg></button>' +
     '</div>' +
-    '<p class="th-reel-cue">[Every ticket from the season, newest at the left. Pick one to see its scene.]</p>' +
+    '<p class="th-reel-cue">[Every ticket from the season, first to latest. Pick one to see its scene.]</p>' +
     '<ol class="th-reel"></ol>' +
     '<div class="th-program"></div>' +
     '<p class="th-sr" aria-live="polite"></p>';
@@ -474,6 +475,7 @@
   var stage = q('.th-stage'), reel = q('.th-reel'), program = q('.th-program');
   var rew = q('.th-rew'), fwd = q('.th-fwd'), live = q('.th-sr');
 
+  var tickets = []; // in scene order (0 is the newest), the reverse of their order in the reel
   scenes.forEach(function (s, i) {
     var li = el('li');
     var b = el('button', 'th-ticket');
@@ -487,9 +489,9 @@
     }
     b.addEventListener('click', function () { go(i); });
     li.appendChild(b);
-    reel.appendChild(li);
+    reel.insertBefore(li, reel.firstChild);
+    tickets.push(b);
   });
-  var tickets = reel.querySelectorAll('.th-ticket');
 
   // ── moving between scenes ──
   var pos = null; // 0 is the newest scene, total - 1 the oldest, -1 the curtain call
@@ -529,8 +531,8 @@
     var toys = q('.th-toys');
     toys.innerHTML = '';
     q('.th-shower').innerHTML = '';
+    if (!calling) say('[Tap the drums.]'); // first, so no scene keeps the last one's note
     if (s && TOYS[s.backdrop]) TOYS[s.backdrop](toys);
-    else if (!calling) say('[Tap the drums.]');
 
     // the photo, cut out and on its stick
     var cut = q('.th-cutout');

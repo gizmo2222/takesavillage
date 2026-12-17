@@ -48,6 +48,8 @@
     ['.intro p', 'Intro paragraph'],
     ['.next-note', '"What\'s next" line under the intro'],
     ['.next-note a', '"What\'s next" Instagram link'],
+    ['.book-note', 'Booking line'],
+    ['.book-note a', 'Booking line Instagram link'],
     ['.show-title', 'Show title (Constellations)'],
     ['.show-presented', '.show-presented'],
     ['.show-run', 'Run line'],

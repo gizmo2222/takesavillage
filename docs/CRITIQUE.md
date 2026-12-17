@@ -400,3 +400,16 @@ No P0. One AI-slop tell left (the glowing title on navy), which Nick has now dec
 - `README.md`: section table and the "Announce a new production" note updated. Its Past
   Production row still described struck-through dates and there was no archive row (the P3
   above); backlog B11 fixed both on 2026-11-25.
+
+## Critique 3, 2026-12-17: fixes are backlog B33 to B38
+
+Home, `/constellations/` and `missing.html` at 1280x800, home also at 390x844, from local files.
+Nielsen score **28/40** (was 27). No P0, no AI-slop pattern beyond the repeated wave dividers.
+
+- **P1. No route to book or ask.** Five of ten scenes are drumming events; the only contact is Instagram.
+- **P1. Theater direction.** Newest ticket is at the left, so Rewind and the left arrow key move right.
+- **P2. Scene title and story are apart.** The card starts about 830px below the marquee, without the title.
+- **P2. Constellations is told twice:** same flier, blurb and six photos on home and its own page.
+- **P2. Theater gaps:** the Golden Hour Studio photo credit is dropped; the Constellations scene has no photo.
+- **P2. The ending:** "End of Season One" shows four times at once; Donate is only in the hero.
+- **P3.** No current-page mark in the menu, 12.5px credits, leftover dots and arrow, "swipe" on desktop.
