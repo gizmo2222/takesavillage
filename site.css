@@ -1803,6 +1803,22 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   color: var(--teal-ink);
 }
 .th-program .scene-text { max-width: none; }
+/* B36: the scene's name on its card, and the photo's credit when it has one */
+.th-prog-title {
+  margin-top: 0.15rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--brown);
+}
+.th-credit {
+  margin-top: 0.8rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
 .th-program .ig-link { margin-top: 0.4rem; }
 .th-cc-title {
   margin-top: 0.4rem;

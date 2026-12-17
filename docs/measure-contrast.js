@@ -82,6 +82,8 @@
     ['.th-count', 'Theater scene count'],
     ['.th-reel-cue', 'Theater ticket reel cue'],
     ['.th-when', 'Theater program date'],
+    ['.th-prog-title', 'Theater program scene name'],
+    ['.th-credit', 'Theater program photo credit (Note to Self)', 'only while a scene with a credited photo is on stage'],
     ['.th-playbill-toggle', 'Theater playbill toggle'],
     ['.film-cue', 'Film strip cue'],
     ['.film-name', 'Film strip names'],
@@ -115,9 +117,10 @@
     ['.lightbox-count', 'Photo view count'],
     ['.social-link', 'Footer Instagram link'],
     ['.copyright', 'Copyright line'],
-  ];  const rows = (document.querySelector('.lost') ? lostTargets : document.querySelector('main.production') ? productionTargets : targets).map(([sel, label]) => {
+  ];  const rows = (document.querySelector('.lost') ? lostTargets : document.querySelector('main.production') ? productionTargets : targets).map(([sel, label, only]) => {
     const el = document.querySelector(sel);
-    if (!el) return { label, missing: true };
+    // a row with a third entry is there only in some states (it says which): absent is not missing
+    if (!el) return only ? { label, absent: only, pass: true } : { label, missing: true };
     const cs = getComputedStyle(el);
     const { c: bg, notes } = bgOf(el);
     let fg = parse(cs.color);
