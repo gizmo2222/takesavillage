@@ -1043,6 +1043,15 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   line-height: 1.7;
 }
 .cc-top { margin-top: 0; }
+/* B37: the second Donate button, the hero's twin, beside the Instagram link */
+.cc-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
+}
+.cc-links .donate-btn { margin-top: 0; }
 
 @media (max-width: 760px) {
   .archive { padding: 3.5rem 1.25rem 4rem; }
@@ -1818,14 +1827,6 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   font-style: italic;
   font-size: 0.85rem;
   color: var(--ink);
-}
-.th-program .ig-link { margin-top: 0.4rem; }
-.th-cc-title {
-  margin-top: 0.4rem;
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: var(--brown);
 }
 .th-typed.done::after, .th-typed::after {
   content: '';

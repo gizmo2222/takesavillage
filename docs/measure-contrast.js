@@ -55,6 +55,7 @@
     ['.show-run span', 'Run sub-label'],
     ['.scene-dir', 'Archive stage direction'],
     ['.curtain-call .ig-link', 'Archive Instagram link'],
+    ['.curtain-call .donate-btn', 'Curtain call Donate button text'],
     ['.cc-top a', 'Back to the top'],
     // Round 2: labels that were resized or restyled
     ['.show-eyebrow', '"Past Production" eyebrow'],
