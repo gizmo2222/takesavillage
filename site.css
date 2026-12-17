@@ -474,6 +474,11 @@ main:focus { outline: none; }
 /* the show section's link to its own production page (and back home from it): teal ink, since orange ink is under 4.5 on warm paper */
 .show-info .scene-link { margin-top: 0.6rem; color: var(--teal-ink); }
 
+/* B35: on the home page the show section is the last one (the photos live on /constellations/):
+   flier, title, dates and the link, the text centred on the flier, room above the footer */
+main:not(.production) > .show-section { padding-bottom: 4.5rem; }
+main:not(.production) > .show-section .show-inner { align-items: center; }
+
 .credits {
   margin-top: 1.2rem;
   font-size: 0.78rem;
