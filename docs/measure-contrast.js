@@ -51,19 +51,13 @@
     ['.book-note', 'Booking line'],
     ['.book-note a', 'Booking line Instagram link'],
     ['.show-title', 'Show title (Constellations)'],
-    ['.show-presented', '.show-presented'],
     ['.show-run', 'Run line'],
     ['.show-run span', 'Run sub-label'],
-    ['.show-desc', 'Show blurb'],
-    ['.venue', 'Venue'],
-    ['.credits', 'Credits'],
-    ['.gallery-heading', '"Opening Night" heading'],
     ['.scene-dir', 'Archive stage direction'],
     ['.curtain-call .ig-link', 'Archive Instagram link'],
     ['.cc-top a', 'Back to the top'],
     // Round 2: labels that were resized or restyled
     ['.show-eyebrow', '"Past Production" eyebrow'],
-    ['.gallery-cue', 'Gallery cue line'],
     ['.archive-eyebrow', 'Archive eyebrow'],
     ['.archive-masthead', 'Archive masthead'],
     ['.act-label', 'Act label'],
@@ -77,7 +71,7 @@
     ['.intermission-note', 'Intermission note'],
     ['.social-link', 'Footer Instagram link'],
     ['.copyright', 'Copyright line'],
-    // the large photo view sits on a 94% dark sheet; measured over white, its lightest case
+    // the large views (Unmasked poster, Inclusion Week films; the six photos are on /constellations/ since B35) sit on a 94% dark sheet; measured over white, its lightest case
     ['.lightbox-bar a', 'Photo view links'],
     ['.lightbox-count', 'Photo view count'],
     // B23: the Village Toy Theater (built by theater.js) and the Inclusion Week films
