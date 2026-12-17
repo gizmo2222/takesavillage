@@ -12,7 +12,7 @@ Every session reads this file first and writes to it last.
 - **A push to `master` deploys the live site** (`.github/workflows/deploy.yml`, SFTP to DreamHost).
   Nick said on 2026-11-25 that batch sessions push, so every row goes live as it lands. Run the
   row's checks before the merge, push, then confirm the deploy run succeeded and note it in the row.
-- **There is no test suite.** "The suite passes" here means: the page is opened at 1280x900 and
+- **There is no test suite.** "The suite passes" here means (one call since B35: `docs/check-pages.js`, from any local page): the page is opened at 1280x900 and
   390x844 with a fresh query string, no horizontal overflow, no console errors, and
   `docs/measure-contrast.js` reports no fails and no missing rows at both widths (add rows for any
   text a change touches). `docs/CRITIQUE.md`, "Measured contrast", says how it is run.
@@ -65,9 +65,9 @@ Ordered by value (3 high), then size (S under an hour, M a session, L several se
 | B32 | Home page design pass: event snapshots in the hero, no archive discs, sentence-case labels, archive heading in one color | Nick, 2026-12-17 | M | 3 | done 2026-12-17, live (deploy run 50150852900). Hero is `div.callboard`: logo plus `gallery (3)`, `csun` and `gallery (1)` (files already on the server, no new `put` lines), pinned up in turn on load. `.archive::before/::after` discs and `.archive-title em` removed. Tagline, by-line, run, act, scene and intermission labels are sentence case; dots joining phrases and text-link arrows gone, also on `constellations/`. Checked at 1280 and 390 on all three pages: no overflow, contrast fails or missing rows (49 on home). |
 | B33 | Toy theater direction: oldest ticket at the left, reel opens scrolled to the newest, so Rewind, the left arrow key and the tickets agree; reword the reel cue ("newest at the left") | Critique 3, P1 | S | 3 | done 2026-12-17, live (deploy run 50177914424). Rewind, Forward, the arrow keys and all ten tickets checked at 1280, Rewind and tickets at 390. Also fixed: the note on the stage lip kept the last scene's text. |
 | B34 | One line inviting schools and groups to message on Instagram about drum circles and workshops, until B5c and B5d land | Critique 3, P1 | S | 3 | done 2026-12-17, live (deploy run 50177914424). `p.book-note` under the "What's next" line, two contrast rows added (51 on home, no fails at 1280 or 390). Remove or repoint it when B5d lands. |
-| B35 | Trim the home page's Constellations section to flier, dates and the link; the six photos and their large views live only on `/constellations/`. Update the gallery rows in `docs/measure-contrast.js` | Critique 3, P2 | M | 2 | todo |
-| B36 | Toy theater content: scene title on the program card, the "Photo: Golden Hour Studio" credit, a production photo for the Constellations scene | Critique 3, P2 | S | 2 | todo |
-| B37 | Curtain call: say "End of Season One" fewer than four times at once, and add a second Donate button, identical to the hero's, beside the Instagram link | Critique 3, P2 | S | 2 | todo |
+| B35 | Trim the home page's Constellations section to flier, dates and the link; the six photos and their large views live only on `/constellations/`. Update the gallery rows in `docs/measure-contrast.js` | Critique 3, P2 | M | 2 | done 2026-12-17, live (deploy run 50180342414). Home show panel is flier, title, run line ("Seven performances at The Village, Van Nuys") and the link, now "the play, cast, credits and opening-night photos"; its gallery and six large views are gone (images stay, `/constellations/` uses them). Home-only CSS under `main:not(.production) > .show-section`. Six home rows dropped from `measure-contrast.js` (45 rows). New `docs/check-pages.js` runs it on all three pages at both widths in one call. |
+| B36 | Toy theater content: scene title on the program card, the "Photo: Golden Hour Studio" credit, a production photo for the Constellations scene | Critique 3, P2 | S | 2 | done 2026-12-17, live (deploy run 50180778140). `theater.js` puts the scene's name (`p.th-prog-title`) on the program card under the date, and a credited poster's figcaption (`p.th-credit`) at its foot. The Constellations scene got `gallery/gallery (8).jpg` (the silhouettes, already on the server), so it has a cutout. `measure-contrast.js` rows may take a third entry: present only in some states, reported `absent`, not missing. |
+| B37 | Curtain call: say "End of Season One" fewer than four times at once, and add a second Donate button, identical to the hero's, beside the Instagram link | Critique 3, P2 | S | 2 | done 2026-12-17, live (deploy run 50181097145). At the curtain call the title shows twice (marquee, the playbill's curtain call): the bow reads "Bravo!" and the program card is hidden (`program.hidden`), since the curtain call sits just below it. `p.cc-links` holds the Instagram link and a Donate button identical to the hero's; wraps under it at 390. Contrast row added (48 on home). |
 | B38 | Small items: current page marked in the `/constellations/` menu, larger credits, leftover dots (theater arch, footer) and the arrow on "Back to the top", "swipe" wording on desktop, a faint 1px line where the teal intro meets its waves (seen in a scaled preview; check at real size); then a polish pass | Critique 3, P3 | S | 1 | todo |
 
 ## Interactive archive (B23)
@@ -164,7 +164,7 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
   both widths (how to run it is in its header).
 - Before running `docs/measure-contrast.js`, finish the fade-ins
   (`document.getAnimations().forEach(a => a.finish())`) or the hero and intro rows read ratio 1.
-- `site.css` is at `?v=11` (B34; `index.html`, `missing.html` and `constellations/index.html` link it, bump all three). `theater.js` is at `?v=2` (B33). `site.js` is at `?v=3` (B18, B20, B23); bump it when it changes. `.archive` must stay `overflow: clip`, not `hidden`, or the sticky act marks stop sticking. A new large view needs no JS change if it uses the `.lightbox` markup and its opener has class `shot` or `poster-open`. Large views (`.lightbox`) take an optional `--cap` (max height, default 640px) for images smaller than the gallery's.
+- `site.css` is at `?v=14` (B37; `index.html`, `missing.html` and `constellations/index.html` link it, bump all three). `theater.js` is at `?v=4` (B37). `site.js` is at `?v=3` (B18, B20, B23); bump it when it changes. `.archive` must stay `overflow: clip`, not `hidden`, or the sticky act marks stop sticking. A new large view needs no JS change if it uses the `.lightbox` markup and its opener has class `shot` or `poster-open`. Large views (`.lightbox`) take an optional `--cap` (max height, default 640px) for images smaller than the gallery's.
 - `gallery/gallery (4).jpg` and `(5).jpg` are no longer on the page (B8). Nick may delete them from
   the repo and the server; a session should not.
 - Since B22 the copy uses curly apostrophes (`’`, U+2019); new text should too, not `'` or `&#39;`.
@@ -178,6 +178,7 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
   date given, so its stub reads "Inclusion Week, Dec 2026"); masthead says Ten Scenes. New archive
   photos go in with `tools\Add-ArchivePhoto.ps1` (resize to 360px plus the deploy `put` line).
 - Since B16, `docs/measure-contrast.js` measures a short row list on `missing.html` (it detects `.lost`) and the full list on the home page.
+- For B38 (2026-12-17): since B35 the home page has no `.credits`, so "larger credits" means `/constellations/` only. The swipe wording left is the `/constellations/` gallery cue and the theater; the theater's photo credit (`.th-credit`, B36) is already 13.6px.
 
 ## Decided with Nick, 2026-11-25
 
