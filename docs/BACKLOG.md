@@ -178,7 +178,7 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
   date given, so its stub reads "Inclusion Week, Dec 2026"); masthead says Ten Scenes. New archive
   photos go in with `tools\Add-ArchivePhoto.ps1` (resize to 360px plus the deploy `put` line).
 - Since B16, `docs/measure-contrast.js` measures a short row list on `missing.html` (it detects `.lost`) and the full list on the home page.
-- For B38 (2026-12-17): since B35 the home page has no `.credits`, so "larger credits" means `/constellations/` only. The swipe wording left is the `/constellations/` gallery cue and the theater; the theater's photo credit (`.th-credit`, B36) is already 13.6px.
+- For B38 (2026-12-17): since B35 the home page has no `.credits`, so "larger credits" means `/constellations/` only. The only visible swipe wording left is the `/constellations/` gallery cue (`.cue-scroll`); the theater's photo credit (`.th-credit`, B36) is already 13.6px.
 
 ## Decided with Nick, 2026-11-25
 
