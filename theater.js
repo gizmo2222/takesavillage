@@ -560,8 +560,15 @@
     program.innerHTML = '';
     var src = calling ? call : s.body;
     [].forEach.call(src.children, function (child) {
-      if (child.matches('.scene-poster, .scene-title')) return;
+      if (child.matches('.scene-poster')) return;
       if (calling && child.matches('.cc-top')) return;
+      if (child.matches('.scene-title')) {
+        // the card is far below the marquee, so it names its scene too (a line, not a heading)
+        var name = el('p', 'th-prog-title');
+        name.textContent = txt(child);
+        program.appendChild(name);
+        return;
+      }
       var c = child.cloneNode(true);
       if (c.matches('.cc-title')) c.className = 'th-cc-title';
       if (c.matches('.scene-dir')) typeOut(c, txt(child));
@@ -571,6 +578,9 @@
       var tag = el('p', 'th-when', '');
       tag.textContent = s.when;
       program.insertBefore(tag, program.firstChild);
+      // the photo's credit, when the playbill gives one, goes on the card under the cutout's scene
+      var credit = fig && fig.querySelector('figcaption');
+      if (credit) program.appendChild(el('p', 'th-credit', '')).textContent = txt(credit);
     }
 
     if (calling) {
