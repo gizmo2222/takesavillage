@@ -59,7 +59,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="site.css?v=9">
+  <link rel="stylesheet" href="site.css?v=10">
   <script src="site.js?v=3" defer></script>
   <script src="theater.js?v=1" defer></script>
 </head>
@@ -85,8 +85,14 @@
 </nav>
 
 <header class="hero">
-  <h1><span class="logo-frame"><img class="logo" src="logo.png" alt="Takes a Village LA" width="430" height="462" fetchpriority="high"></span></h1>
-  <p class="tagline">Los Angeles &nbsp;·&nbsp; Nonprofit Theater</p>
+  <!-- the callboard: the logo with three snapshots pinned behind it -->
+  <div class="callboard">
+    <h1><span class="logo-frame"><img class="logo" src="logo.png" alt="Takes a Village LA" width="430" height="462" fetchpriority="high"></span></h1>
+    <p class="pinned pinned-play"><span class="print"><img src="gallery/gallery (3).jpg" alt="An audience in folding chairs watches two actors in warm light in the backyard at night." width="384" height="512"></span></p>
+    <p class="pinned pinned-drums"><span class="print"><img src="archive/csun.jpg" alt="Three people sit at hand drums on a stage; the one in the middle is teaching." width="360" height="266"></span></p>
+    <p class="pinned pinned-stage"><span class="print"><img src="gallery/gallery (1).jpg" alt="Someone stands on the little backyard stage with arms flung wide and face to the sky." width="384" height="512"></span></p>
+  </div>
+  <p class="tagline">A nonprofit theater company in Los Angeles</p>
   <p class="hero-line">We stage plays in a Van Nuys backyard, lead drum circles and teach arts workshops.</p>
   <a class="ig-link on-light" href="https://www.instagram.com/takes.a.village.la/" target="_blank" rel="noopener" aria-label="Takes a Village on Instagram">
     <svg aria-hidden="true" focusable="false"><use href="#ig-icon"/></svg>
@@ -120,10 +126,10 @@
 <section class="archive" id="archive" aria-labelledby="archive-title">
   <div class="archive-inner">
 
-    <p class="archive-eyebrow">The Archive &nbsp;·&nbsp; Season One</p>
-    <h2 class="archive-title" id="archive-title">A Year in <em>Three Acts</em></h2>
+    <p class="archive-eyebrow">The Archive, Season One</p>
+    <h2 class="archive-title" id="archive-title">A Year in Three Acts</h2>
     <p class="archive-sub">Everything we’ve made together since the village began, written down the way theater people keep their memories: as a script. The newest scene plays first; rewind to see how it all began.</p>
-    <p class="archive-masthead"><span>Vol. 1</span><span>Winter – Fall 2026</span><span>Ten Scenes</span><span>Admit All</span></p>
+    <p class="archive-masthead"><span>Vol. 1</span><span>Winter to fall 2026</span><span>Ten scenes</span><span>Admit all</span></p>
 
     <!-- The playbill, newest scene first. theater.js reads every li.scene (its data-backdrop picks
          the toy theater's painted backdrop) and builds the Village Toy Theater above it; without
@@ -134,7 +140,7 @@
     <div class="act">
       <div class="act-mark">
         <span class="act-num" aria-hidden="true">III</span>
-        <p class="act-label">Act Three &nbsp;·&nbsp; Fall</p>
+        <p class="act-label">Act Three, Fall</p>
         <h3 class="act-name">The Turning Season</h3>
       </div>
       <ol class="scenes">
@@ -144,9 +150,9 @@
             <figure class="scene-poster snap tape-o">
               <img src="archive/inclusion-week.jpg" alt="On a sunny schoolyard, a girl throws her arms up beside our drum leader while classmates wait at a row of red drums." width="360" height="480" loading="lazy" decoding="async">
             </figure>
-            <p class="scene-kind">Scene 5 &nbsp;·&nbsp; Drumming</p>
+            <p class="scene-kind">Scene 5: Drumming</p>
             <h4 class="scene-title">Inclusion Week at O’Melveny</h4>
-            <p class="scene-place">With Inclusion Matters &nbsp;·&nbsp; O’Melveny Elementary, San Fernando</p>
+            <p class="scene-place">With Inclusion Matters at O’Melveny Elementary, San Fernando</p>
             <p class="scene-dir">[A schoolyard in full sun. Drums in a row. Everyone gets a turn.]</p>
             <p class="scene-text">Inclusion Week celebrates people of all abilities. We joined Inclusion Matters to bring the students together to learn, play and build friendships, because our communities are stronger when we are all together.</p>
             <div class="film-strip">
@@ -165,9 +171,9 @@
             <figure class="scene-poster snap wide tilt-l">
               <img src="archive/chanukah.jpg" alt="A ring of red drums inside Northridge Fashion Center, families seated and playing while shoppers gather to watch." width="360" height="202" loading="lazy" decoding="async">
             </figure>
-            <p class="scene-kind">Scene 4 &nbsp;·&nbsp; Drumming</p>
+            <p class="scene-kind">Scene 4: Drumming</p>
             <h4 class="scene-title">Chanukah in Northridge</h4>
-            <p class="scene-place">With Chabad of Northridge &nbsp;·&nbsp; Northridge Fashion Center</p>
+            <p class="scene-place">With Chabad of Northridge at Northridge Fashion Center</p>
             <p class="scene-dir">[A shopping mall at dusk. The grand menorah is lit. Enter the drums.]</p>
             <p class="scene-text">We brought our drums to Chabad of Northridge’s family Chanukah celebration and felt the power, energy and joy of drumming together. A beautiful new collaboration, lots of smiles and, of course, latkes.</p>
           </div>
@@ -178,9 +184,9 @@
             <figure class="scene-poster tilt-l tape-o">
               <a class="poster-open" href="#poster-unmasked"><img src="archive/unmasked.jpg" alt="Poster for Unmasked: The Actor’s Journey, a hand lifting a golden mask beside a red curtain." width="360" height="360" loading="lazy" decoding="async"></a>
             </figure>
-            <p class="scene-kind">Scene 3 &nbsp;·&nbsp; Acting Workshop</p>
+            <p class="scene-kind">Scene 3: Acting Workshop</p>
             <h4 class="scene-title">Unmasked: The Actor’s Journey</h4>
-            <p class="scene-place">Casa 0101 &nbsp;·&nbsp; Boyle Heights</p>
+            <p class="scene-place">Casa 0101, Boyle Heights</p>
             <p class="scene-dir">[Strip away the performance. Find the truth.]</p>
             <p class="scene-text">A workshop to open a company’s very first rehearsal. Working with kids is fun. Working with big kids gets deep.</p>
             <ul class="bill">
@@ -194,9 +200,9 @@
             <figure class="scene-poster snap">
               <img src="archive/full-moon.jpg" alt="Two people, one in a witch’s hat, under strings of colored lights in the backyard at The Village at night." width="360" height="480" loading="lazy" decoding="async">
             </figure>
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Gathering</p>
+            <p class="scene-kind">Scene 2: Gathering</p>
             <h4 class="scene-title">Full Moon at The Village</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-place">The Village, Van Nuys</p>
             <p class="scene-dir">[Enter fifty witches. The Village glows.]</p>
             <p class="scene-text">We celebrated the full moon with about fifty witches, and the backyard lit up with an abundance of energy. Thank you to every Villager who blessed us with their presence.</p>
           </div>
@@ -208,9 +214,9 @@
               <img src="archive/note-to-self.jpg" alt="A table at Golden Hour Studio crowded with candles, jewelry, little pumpkins and handmade gifts." width="360" height="480" loading="lazy" decoding="async">
               <figcaption>Photo: Golden Hour Studio</figcaption>
             </figure>
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Art &amp; Journaling Club</p>
+            <p class="scene-kind">Scene 1: Art &amp; Journaling Club</p>
             <h4 class="scene-title">Note to Self</h4>
-            <p class="scene-place">With Golden Hour Studio &nbsp;·&nbsp; El Sereno</p>
+            <p class="scene-place">With Golden Hour Studio in El Sereno</p>
             <p class="scene-dir">[The season turns. Pens out.]</p>
             <p class="scene-text">An evening of guided prompts, reflection, and art made in community, returning each month with a new theme.</p>
             <ul class="bill">
@@ -226,7 +232,7 @@
     <div class="act">
       <div class="act-mark">
         <span class="act-num" aria-hidden="true">II</span>
-        <p class="act-label">Act Two &nbsp;·&nbsp; Summer</p>
+        <p class="act-label">Act Two, Summer</p>
         <h3 class="act-name">The Village Travels</h3>
       </div>
       <ol class="scenes">
@@ -236,7 +242,7 @@
             <figure class="scene-poster snap wide tape-o">
               <img src="archive/csun.jpg" alt="Three people seated on a stage, each with a hand drum, the one in the middle talking with her hands." width="360" height="266" loading="lazy" decoding="async">
             </figure>
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; Teacher Workshop</p>
+            <p class="scene-kind">Scene 2: Teacher Workshop</p>
             <h4 class="scene-title">Arts in Education at CSUN</h4>
             <p class="scene-place">California State University, Northridge</p>
             <p class="scene-dir">[A room full of teachers. Each one is handed a drum.]</p>
@@ -249,7 +255,7 @@
             <figure class="scene-poster snap tilt-l">
               <img src="archive/special-camp.jpg" alt="A drum circle mid-song: campers in red Special Camp shirts sit at their drums while two dancers cross the floor." width="360" height="360" loading="lazy" decoding="async">
             </figure>
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Drumming</p>
+            <p class="scene-kind">Scene 1: Drumming</p>
             <h4 class="scene-title">Special Camp Joins the Village</h4>
             <p class="scene-place">With Special Camp</p>
             <p class="scene-dir">[Enter the campers, each with a rhythm of their own.]</p>
@@ -270,30 +276,30 @@
     <div class="act">
       <div class="act-mark">
         <span class="act-num" aria-hidden="true">I</span>
-        <p class="act-label">Act One &nbsp;·&nbsp; Spring</p>
+        <p class="act-label">Act One, Spring</p>
         <h3 class="act-name">The Village Begins</h3>
       </div>
       <ol class="scenes">
         <li class="scene" data-backdrop="stars">
           <div class="stub"><div class="stub-in"><span class="stub-top">May</span><span class="stub-mid sm">8–23</span><span class="stub-foot">2026</span></div></div>
           <div class="scene-body">
-            <p class="scene-kind">Scene 2 &nbsp;·&nbsp; First Production</p>
+            <p class="scene-kind">Scene 2: First Production</p>
             <h4 class="scene-title">Constellations</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-place">The Village, Van Nuys</p>
             <p class="scene-dir">[The backyard becomes a theater.]</p>
             <ul class="bill">
               <li><span>Directed by</span><i aria-hidden="true"></i><span>Jose Chavarry</span></li>
               <li><span>Produced by</span><i aria-hidden="true"></i><span>Molly Jackson</span></li>
             </ul>
-            <a class="scene-link" href="#constellations">See the production &darr;</a>
+            <a class="scene-link" href="#constellations">See the production</a>
           </div>
         </li>
         <li class="scene" data-backdrop="founding">
           <div class="stub teal"><div class="stub-in"><span class="stub-top">Apr</span><span class="stub-mid">21</span><span class="stub-foot">2026</span></div></div>
           <div class="scene-body">
-            <p class="scene-kind">Scene 1 &nbsp;·&nbsp; Founding</p>
+            <p class="scene-kind">Scene 1: Founding</p>
             <h4 class="scene-title">Hello, Friends!</h4>
-            <p class="scene-place">The Village &nbsp;·&nbsp; Van Nuys</p>
+            <p class="scene-place">The Village, Van Nuys</p>
             <p class="scene-dir">[A backyard in Van Nuys. Lights up.]</p>
             <p class="scene-text">Takes a Village launches as a nonprofit with one promise to start: stage a play we had always wanted to do together, right where the village itself began.</p>
           </div>
@@ -388,16 +394,16 @@
     <div class="flier-frame"><img class="flier-img" src="constellations-flier.jpg" alt="The Constellations flier: two silhouetted faces almost touching, against a starry sky traced with constellations" width="926" height="1158" loading="lazy" decoding="async"></div>
     <div class="show-info">
       <h2 class="show-title" id="constellations-title">Constellations</h2>
-      <p class="show-presented">Takes a Village &nbsp;·&nbsp; An Intimate Backyard Performance</p>
+      <p class="show-presented">An intimate backyard performance by Takes a Village</p>
       <p class="show-desc">A story about love, physics, and how we try to connect, performed live and up close, right where the village began. Our first production filled the backyard with theater, cocktails, and evenings of connection and shared experience. Thank you to everyone who joined us at The Village.</p>
 
       <p class="show-run">May 8–23, 2026<span>Seven performances</span></p>
 
-      <p class="venue"><strong>The Village</strong> &nbsp;·&nbsp; Van Nuys, CA</p>
+      <p class="venue"><strong>The Village</strong>, Van Nuys, CA</p>
 
-      <p class="credits">Directed by Jose Chavarry &nbsp;·&nbsp; Produced by Molly Jackson</p>
+      <p class="credits">Directed by Jose Chavarry, produced by Molly Jackson</p>
 
-      <a class="scene-link" href="/constellations/">The production page: cast, credits and the play &rarr;</a>
+      <a class="scene-link" href="/constellations/">The production page: cast, credits and the play</a>
     </div>
   </div>
 </section>

@@ -185,6 +185,75 @@ main:focus { outline: none; }
   box-shadow: 4px 6px 0 rgba(92,51,23,0.2);
 }
 
+/* the callboard: three snapshots from the company's own year, taped up behind the logo.
+   Percentages are of the callboard, so the cluster keeps its shape between the two layouts. */
+.callboard {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  min-height: 246px;   /* the snapshots hang lower than the logo on the narrowest phones */
+  margin-bottom: 0.9rem;
+}
+.callboard .logo { width: min(216px, 58vw); border-width: 8px; }
+.pinned {
+  position: absolute;
+  line-height: 0;
+  transform: rotate(var(--tilt));
+}
+.print {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #fff;
+  border: 6px solid #fff;
+  box-shadow: 3px 5px 0 rgba(92,51,23,0.2);
+}
+.print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pinned::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -11px; left: 50%;
+  width: 60px; height: 21px;
+  background: rgba(240,160,48,0.72);
+  transform: translateX(-50%) rotate(5deg);
+}
+.pinned-play  { --tilt: -7deg; width: 132px; left: -14px; top: 40px; }
+.pinned-play::before { left: 34%; }
+.pinned-play img { transform: scale(1.5); transform-origin: 88% 56%; }  /* keeps the actors clear of the logo */
+.pinned-drums { --tilt: 6deg; width: 122px; right: -14px; top: 2px; }
+.pinned-drums::before { background: rgba(62,207,195,0.6); left: 62%; }
+.pinned-drums img { object-position: 24% 50%; }
+.pinned-stage { --tilt: -4deg; width: 94px; right: -8px; top: 126px; }
+.pinned-stage::before { left: 66%; }
+.pinned-stage img { transform: scale(1.7); transform-origin: 34% 56%; }  /* close in on the figure */
+
+@media (min-width: 760px) {
+  .callboard { max-width: 860px; margin-bottom: 1rem; }
+  .callboard .logo { width: 300px; border-width: 10px; }
+  .print { border-width: 8px; }
+  .pinned::before { width: 84px; height: 26px; top: -14px; }
+  .pinned-play  { width: 212px; left: 7%; top: 34px; }
+  .pinned-play::before { left: 46%; }
+  .pinned-play img { transform: none; }
+  .pinned-drums { width: 250px; right: 2%; top: 14px; }
+  .pinned-drums::before { left: 56%; }
+  .pinned-drums .print { aspect-ratio: 360 / 266; }
+  .pinned-stage { width: 142px; right: 14%; top: 146px; }
+  .pinned-stage::before { left: 60%; }
+}
+
+/* on load the logo lands, then the snapshots are pinned up one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .pinned { animation: pinUp 0.45s cubic-bezier(0.22,1,0.36,1) both; }
+  .pinned-play  { animation-delay: 0.45s; }
+  .pinned-drums { animation-delay: 0.6s; }
+  .pinned-stage { animation-delay: 0.75s; }
+}
+@keyframes pinUp {
+  from { opacity: 0; transform: rotate(calc(var(--tilt) * 2)) scale(1.12); }
+}
+
 @keyframes popIn {
   from { opacity: 0; transform: scale(0.8) translateY(10px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
@@ -192,9 +261,8 @@ main:focus { outline: none; }
 
 .tagline {
   margin-top: 1.4rem;
-  font-size: clamp(0.8rem, 2.6vw, 1rem);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 1.05rem;
+  text-wrap: balance;
   color: var(--teal-ink);
   font-weight: 600;
   animation: fadeUp 0.8s 0.4s ease both;
@@ -343,15 +411,14 @@ main:focus { outline: none; }
   font-weight: 800;
   color: var(--orange-ink);
   line-height: 1;
-  /* a print offset, like the archive title's; no glow */
+  /* a print offset, no glow */
   text-shadow: 0.05em 0.04em 0 rgba(46,173,163,0.5);
 }
 
 .show-presented {
-  margin-top: 0.3rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  margin-top: 0.6rem;
+  text-wrap: balance;
+  font-size: 1rem;
   color: var(--ink);
   font-weight: 600;
 }
@@ -380,10 +447,8 @@ main:focus { outline: none; }
   margin-top: 0.35rem;
   font-family: 'Nunito', sans-serif;
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
   color: var(--teal-ink);
 }
 
@@ -656,27 +721,6 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   padding: 4.5rem 1.5rem 5rem;
 }
 
-/* two overprinted ink discs, riso style */
-.archive::before, .archive::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-.archive::before {
-  width: 420px; height: 420px;
-  background: var(--teal2);
-  opacity: 0.3;
-  top: -120px; right: -100px;
-}
-.archive::after {
-  width: 290px; height: 290px;
-  background: var(--orange2);
-  opacity: 0.38;
-  top: 90px; right: 130px;
-}
-
 .archive-inner {
   position: relative;
   z-index: 1;
@@ -693,17 +737,10 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 800;
   font-size: clamp(2.6rem, 8vw, 5rem);
-  line-height: 0.95;
+  line-height: 1;
+  text-wrap: balance;
   letter-spacing: -0.01em;
   color: var(--brown);
-}
-.archive-title em {
-  display: block;
-  font-family: 'Fraunces', Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  color: var(--orange);
-  text-shadow: 0.05em 0.04em 0 rgba(46,173,163,0.75);
 }
 
 .archive-sub {
@@ -722,9 +759,9 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
   padding: 0.6rem 0;
   border-top: 3px double var(--brown);
   border-bottom: 3px double var(--brown);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -758,9 +795,7 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
 
 .act-label {
   margin-top: 0.7rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--teal-ink);
 }
@@ -837,9 +872,7 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 .scene-kind {
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--orange-ink);
 }
@@ -855,9 +888,8 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
 
 .scene-place {
   margin-top: 0.2rem;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
 }
 
 /* stage direction */
@@ -974,9 +1006,7 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
 }
 .intermission-note {
   margin-top: 0.1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -1005,8 +1035,6 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
 
 @media (max-width: 760px) {
   .archive { padding: 3.5rem 1.25rem 4rem; }
-  .archive::before { width: 300px; height: 300px; top: -110px; right: -120px; }
-  .archive::after { width: 200px; height: 200px; top: 40px; right: -60px; }
   .act {
     grid-template-columns: 1fr;
     gap: 1.6rem;
@@ -1036,6 +1064,8 @@ html:has(.lightbox:target) { overflow: hidden; scrollbar-gutter: stable; }
    The stub leaves its column and lies on its side above the photo, so the text gets
    the full width. */
 @media (max-width: 520px) {
+  .archive-masthead { display: grid; grid-template-columns: auto auto; }   /* two and two, none left alone */
+  .archive-masthead span:nth-child(even) { text-align: right; }
   .scene { grid-template-columns: 1fr; gap: 0.9rem; }
   .stub { justify-self: start; }
   .stub-in {
