@@ -120,6 +120,13 @@ main:focus { outline: none; }
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* the page you are on: a thick orange rule under its name, like a marked playbill line */
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--orange-ink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
 
 /* back-to-top button. No JS: the track starts a screen and a half down the page and
    the button sticks to the bottom of the window inside it, so it only shows once
@@ -289,6 +296,8 @@ main:focus { outline: none; }
   line-height: 0;
   margin-bottom: -1px; /* hide the sub-pixel seam under each wave */
 }
+/* and the one above the wave under the teal intro: overlap the intro by a pixel */
+.intro + .wave { margin-top: -1px; }
 
 /* ── intro section ── */
 .intro {
@@ -461,7 +470,7 @@ main:focus { outline: none; }
 /* ── venue ── */
 .venue {
   margin-top: 1.4rem;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--ink);
   line-height: 1.6;
 }
@@ -481,7 +490,8 @@ main:not(.production) > .show-section .show-inner { align-items: center; }
 
 .credits {
   margin-top: 1.2rem;
-  font-size: 0.78rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--ink);
   font-style: italic;
 }
@@ -1939,12 +1949,8 @@ footer {
   letter-spacing: 0.1em;
   opacity: 0.85;
 }
-.copyright span { white-space: nowrap; }
-/* too narrow for one line: name and "Nonprofit Organization" each get a line, no dot */
-@media (max-width: 520px) {
-  .copyright span { display: block; }
-  .copyright .sep { display: none; }
-}
+/* name and "Nonprofit Organization" each on a line, at every width: no dot between them */
+.copyright span { display: block; white-space: nowrap; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }

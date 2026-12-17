@@ -103,6 +103,7 @@
   // a production page (constellations/index.html and later shows) has its own short list
   const productionTargets = [
     ['.site-nav a', 'Menu link'],
+    ['.site-nav a[aria-current="page"]', 'Menu link, current page'],
     ['.show-eyebrow', 'Production eyebrow'],
     ['.show-title', 'Production title'],
     ['.show-presented', 'Production by-line'],
