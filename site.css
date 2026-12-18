@@ -515,6 +515,12 @@ main:not(.production) > .show-section .show-inner { align-items: center; }
 @media (max-width: 420px) {
   .site-nav ul, .site-nav li { column-gap: 0.2rem; }
   .site-nav a { font-size: 0.95rem; padding: 0.8rem 0.2rem; }
+  /* a production page's menu starts with Home; four links fit one line down to 360px wide */
+  .site-nav ul:has(> li:nth-child(4)) a { font-size: 0.9rem; padding: 0.85rem 0.12rem; }
+}
+@media (max-width: 370px) {
+  .site-nav:has(li:nth-child(4)) { padding: 0 0.4rem; }
+  .site-nav ul:has(> li:nth-child(4)), .site-nav ul:has(> li:nth-child(4)) li { column-gap: 0.1rem; }
 }
 
 /* ── instagram link (hero and the archive's curtain call) ── */
