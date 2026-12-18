@@ -1,6 +1,6 @@
 # Search engine plan for takesavillage.la
 
-Written 2026-12-15 (backlog B24). The rows it adds to `docs/BACKLOG.md` are B25 to B31. Done the same day: B27 (www redirect), B28 for Constellations (`/constellations/`), B30 (fonts served from the site), B31 (PageSpeed: home 100 in all four, Constellations 99/100/100/100). Still open: B25, B26 and B29, which need Nick.
+Written 2026-12-15 (backlog B24). The rows it adds to `docs/BACKLOG.md` are B25 to B31. Done the same day: B27 (www redirect), B28 for Constellations (`/constellations/`), B30 (fonts served from the site), B31 (PageSpeed: home 100 in all four, Constellations 99/100/100/100). Still open: B25 and B26, which need Nick. B29 was decided 2026-12-17: no analytics.
 
 ## Where the site stands
 
@@ -29,10 +29,10 @@ that match what local people search for.
 | 12 | Loading states | Nothing to load slowly: images are lazy with fixed sizes, films show a poster and load on play |
 | 13 | Form error states | No forms |
 | 14 | Thank-you page | No forms; donations go to Venmo |
-| 15 | Privacy policy | Not needed while the site collects nothing. Needed if B29 adds analytics or B5c adds a form |
+| 15 | Privacy policy | Not needed: the site collects nothing (no analytics, decided 2026-12-17). Needed only if B5c adds a form |
 | 16 | Terms and conditions | Not needed: nothing is sold or signed up for on the site |
-| 17 | Cookie banner | Not needed: the site sets no cookies. Keep it that way (B29 picks cookieless analytics) |
-| 18 | Analytics | **Nick decides** (B29). Search Console (B25) covers search with no script on the page |
+| 17 | Cookie banner | Not needed: the site sets no cookies and runs no analytics. Keep it that way |
+| 18 | Analytics | **Decided: none** (B29, Nick, 2026-12-17). Search Console (B25) covers search with no script on the page |
 | 19 | Real contact information | **Waiting on Nick's contact address** (B5a, B5d). Instagram is the only contact today |
 | 20 | Compressed images | **Done.** `logo.png` 288 KB to 109 KB (256 colours, looks the same), the flier 259 KB to 198 KB; everything else was already small |
 
@@ -123,11 +123,9 @@ of partners who already know the company: O'Melveny Elementary, CSUN, Special Ca
 
 ### 6. Measure (monthly, 10 minutes)
 
-**B29 (Nick decides): analytics.** Search Console shows searches but not what visitors do. If Nick
-wants visit counts and which links get clicked (Donate, Instagram), use a cookieless tool so no
-banner is needed: GoatCounter (free for non-commercial sites) or Cloudflare Web Analytics (free).
-Either needs an account Nick creates, then one script line on each page, and a short privacy note
-(checklist item 15).
+**B29 (decided 2026-12-17): no analytics.** Nick chose none. The site runs no analytics script,
+sets no cookies and collects nothing, so it needs no privacy note and no banner. Search Console
+and the Business Profile are the only measures. Revisit only if Nick asks for visit counts.
 
 Each month, in Search Console:
 - Pages indexed: home now; Offerings and show pages once they exist.
