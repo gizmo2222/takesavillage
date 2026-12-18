@@ -167,6 +167,11 @@ Then B5c builds the page, with `put offerings.html` and a `put` per photo in the
 `.
 - Since B5b the CSS lives in `site.css`, not in `index.html`. Bump `site.css?v=N` in every page's
   `<link>` whenever `site.css` changes, or returning visitors keep the old copy.
+- A production page’s menu starts with Home (`/`), added 2026-12-18 because `/constellations/` had no
+  menu link back to the top of the home page. A four-link menu is tightened under 420px and again
+  under 370px by the `:has(> li:nth-child(4))` rules in `site.css`; it fits one line from 360px up.
+  B5d’s fourth home link ("Classes & drums") is longer, so measure it rather than assume it fits.
+- `tools\Test-LiveSite.ps1 -Quiet` answers "is it live": every deployed file against `origin/master`.
 - To prove a refactor changed nothing visible, run `docs/style-fingerprint.js` before and after at
   both widths (how to run it is in its header).
 - Before running `docs/measure-contrast.js`, finish the fade-ins

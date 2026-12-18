@@ -11,3 +11,4 @@
 | `Update-Fonts.ps1` | Download the Latin subset of the site's Google fonts into `fonts\`, write their `@font-face` block at the top of `site.css` and add put lines | `.\tools\Update-Fonts.ps1 -WhatIf` |
 | `Test-UpdateFonts.ps1` | Test for the above, on a scratch folder (needs internet) | `.\tools\Test-UpdateFonts.ps1` |
 | `..\docs\check-pages.js` | Browser snippet, not PowerShell: runs `docs\measure-contrast.js` on home, `/constellations/` and `missing.html` at 1280x900 and 390x844 in hidden iframes; one line per page with `ok` | Paste into a page of the local preview (`site` in `.claude\launch.json`) |
+| `Test-LiveSite.ps1` | Reads only: downloads every file the deploy workflow uploads and compares it with git (`origin/master` unless `-Ref` says otherwise); exits 1 if any differs | `.\tools\Test-LiveSite.ps1 -Quiet` |
